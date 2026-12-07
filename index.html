@@ -613,6 +613,31 @@ html{scrollbar-color:rgba(201,164,106,.45) #07120c}
 .dbg{display:none}
 .dtext{position:relative;z-index:3}
 }
+
+/* round 21: framed video, sharp and real-size */
+@media (min-width:861px){
+.dsec{min-height:0;display:block;padding:clamp(90px,9vw,140px) clamp(20px,5vw,80px)}
+.dsec>.dwrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;max-width:1120px;margin:0 auto;min-height:0;align-items:center;gap:clamp(56px,8vw,120px)}
+.dtext{grid-column:1;grid-row:1;padding:0;max-width:none}
+.dstage{position:relative;inset:auto;top:auto;bottom:auto;left:auto;right:auto;width:auto;grid-column:2;grid-row:1;perspective:1100px}
+.dflt{position:relative;inset:auto;animation:dfloat 7s ease-in-out infinite;transform:rotateX(var(--ry,0deg)) rotateY(var(--rx,0deg)) !important}
+.dmedia{position:relative;inset:auto;aspect-ratio:9/16;border-radius:200px 200px 28px 28px;-webkit-mask-image:none;mask-image:none;box-shadow:0 0 0 1px rgba(201,164,106,.35),0 50px 120px rgba(0,0,0,.6),0 0 120px rgba(226,90,42,.18)}
+.dmedia::after{background:linear-gradient(180deg,rgba(0,0,0,0) 65%,rgba(0,0,0,.5))}
+.dring,.darc,.dbig{display:block}
+.dlive{top:auto;bottom:20px;left:0;right:0;margin:0 auto}
+}
+@media (max-width:860px){
+.dsec{padding:76px 20px 64px}
+.dwrap{display:flex;flex-direction:column;min-height:0;gap:40px}
+.dstage{position:relative;inset:auto;order:-1;width:min(270px,70vw);margin:0 auto}
+.dflt{position:relative;inset:auto;animation:dfloat 7s ease-in-out infinite}
+.dmedia{position:relative;inset:auto;width:100% !important;aspect-ratio:9/16;border-radius:140px 140px 24px 24px;box-shadow:0 0 0 1px rgba(201,164,106,.35),0 36px 80px rgba(0,0,0,.6),0 0 80px rgba(226,90,42,.2)}
+.dmedia::after{background:linear-gradient(180deg,rgba(0,0,0,0) 65%,rgba(0,0,0,.5))}
+.dring{display:block;border-radius:143px 143px 27px 27px}
+.dlive{top:auto;bottom:16px;left:0;right:0;margin:0 auto}
+.dtext{min-height:0;display:block;padding:0;text-align:right}
+}
+@media (prefers-reduced-motion: reduce){.dflt{animation:none !important}}
 .seen .loader{display:none !important}
 #app,#app *,.ldw,.ldt,.lat,input,button{font-family:'Rubik','Heebo',sans-serif !important}
 </style>
