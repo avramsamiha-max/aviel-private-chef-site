@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aviel-private-chef.pages.dev/sitemap.xml
