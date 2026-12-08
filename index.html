@@ -664,6 +664,7 @@ html{scrollbar-color:rgba(201,164,106,.45) #07120c}
 .cmpq{margin:26px auto 0;max-width:620px;font-size:clamp(19px,2vw,24px);font-style:italic;font-weight:300;line-height:1.5;color:rgba(244,234,219,.8)}
 .cmpq span{color:var(--gold);font-weight:400}
 @media (max-width:640px){.cmpq span{display:block}}
+@media (hover:none){a[href^="#"],a[href*="wa.me"],a[href^="tel:"],a[href^="mailto:"],button{transition:transform .12s ease,filter .12s ease;-webkit-tap-highlight-color:transparent}a[href^="#"]:active,a[href*="wa.me"]:active,a[href^="tel:"]:active,a[href^="mailto:"]:active,button:active{transform:scale(.96);filter:brightness(1.08)}}
 .seen .loader{display:none !important}
 #app,#app *,.ldw,.ldt,.lat,input,button{font-family:'Rubik','Heebo',sans-serif !important}
 </style>
@@ -1791,7 +1792,7 @@ function attach(sec){
    x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,p.r*4,0,6.29);x.fill()}
   requestAnimationFrame(f)}
 }
-function go(){var a=document.getElementById('app')||document;attach(a.querySelector('.hero'));attach(a.querySelector('#contact'))}
+function go(){var a=document.getElementById('app')||document;attach(a.querySelector('.hero'));attach(a.querySelector('#contact'));var q=a.querySelector('.cmpq');if(q)attach(q.closest('section'))}
 go();setInterval(go,2000);
 })();
 </script>
