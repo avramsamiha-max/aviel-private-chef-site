@@ -663,6 +663,8 @@ html{scrollbar-color:rgba(201,164,106,.45) #07120c}
 .cmpq span{color:var(--gold);font-weight:400}
 @media (max-width:640px){.cmpq span{display:block}}
 @media (hover:none){a[href^="#"],a[href*="wa.me"],a[href^="tel:"],a[href^="mailto:"],button{transition:transform .12s ease,filter .12s ease;-webkit-tap-highlight-color:transparent}a[href^="#"]:active,a[href*="wa.me"]:active,a[href^="tel:"]:active,a[href^="mailto:"]:active,button:active{transform:scale(.96);filter:brightness(1.08)}}
+.fl-hide2 .float{opacity:0;pointer-events:none;transform:translateY(18px)}
+.lnk{position:relative}.lnk[aria-current="location"]{color:var(--hot) !important}header .lnk::after{content:"";position:absolute;inset-inline:0;bottom:2px;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .35s ease}header .lnk[aria-current="location"]::after{transform:scaleX(1)}
 .seen .loader{display:none !important}
 #app,#app *,.ldw,.ldt,.lat,input,button{font-family:'Rubik','Heebo',sans-serif !important}
 </style>
@@ -1520,13 +1522,14 @@ class Component extends DCLogic {
     if (dateTxt) parts.push('תאריך משוער: ' + dateTxt + '.');
     if (sel.length) parts.push('המנות שבחרתי מהתפריט: ' + sel.map(labelFromKey).join(', ') + '.');
     if (s.city) parts.push('מיקום האירוע: ' + s.city + '.');
-    if (s.name) parts.push('שמי ' + s.name + '.');
+    if (s.name) parts.push('שם: ' + s.name + '.');
     const waBase = 'https://wa.me/972535874994';
     const waHello = waBase + '?text=' + encodeURIComponent('היי אביאל, הגעתי מהאתר ואשמח לשמוע פרטים על אירוע.');
-    const waHref = waBase + '?text=' + encodeURIComponent(parts.join(' '));
+    const msgTxt = parts[0] + (parts.length > 1 ? '\n\n' + parts.slice(1).map((x) => '• ' + x.replace(/\.$/, '')).join('\n') : '');
+    const waHref = waBase + '?text=' + encodeURIComponent(msgTxt);
     const MAIL = 'Aviel.Private.Chef@gmail.com';
     const mailSubjRaw = 'פנייה מהאתר: אירוע פרטי' + (evt ? ' (' + evt + ')' : '');
-    const mailHref = 'mailto:' + MAIL + '?subject=' + encodeURIComponent(mailSubjRaw) + '&body=' + encodeURIComponent(parts.join('\n'));
+    const mailHref = 'mailto:' + MAIL + '?subject=' + encodeURIComponent(mailSubjRaw) + '&body=' + encodeURIComponent(msgTxt);
     const copyMail = () => {
       const done = () => { this.setState({ copied: true }); clearTimeout(this._cpT); this._cpT = setTimeout(() => this.setState({ copied: false }), 2200); };
       const fallback = () => { const t = document.createElement('textarea'); t.value = MAIL; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(t); done(); };
@@ -1793,6 +1796,23 @@ function attach(sec){
 function go(){var a=document.getElementById('app')||document;attach(a.querySelector('.hero'));attach(a.querySelector('#contact'));var q=a.querySelector('.cmpq');if(q)attach(q.closest('section'))}
 go();setInterval(go,2000);
 })();
+</script>
+<script>
+(function(){var R=document.documentElement,t=0;
+function chk(){t=0;var H=innerHeight,hide=false,m=document.getElementById('mnu');
+ if(m&&m.getAttribute('aria-hidden')==='false')hide=true;
+ var ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))hide=true;
+ if(!hide){var L=document.querySelectorAll('#app a.btn.shine[href="#contact"],#app .rvwa');for(var i=0;i<L.length;i++){var r=L[i].getBoundingClientRect();if(r.height&&r.top<H-20&&r.bottom>H*0.35){hide=true;break}}}
+ R.classList.toggle('fl-hide2',hide)}
+function q(){if(!t)t=requestAnimationFrame(chk)}
+addEventListener('scroll',q,{passive:true});addEventListener('resize',q);document.addEventListener('focusin',q);document.addEventListener('focusout',function(){setTimeout(q,50)});document.addEventListener('click',function(){setTimeout(q,350)});q();
+})();
+</script>
+<script>
+(function(){var ids=['about','reviews','experience','menu','field','faq','contact'],t=0;
+function chk(){t=0;var y=innerHeight*0.4,cur='';for(var i=0;i<ids.length;i++){var e=document.getElementById(ids[i]);if(!e)continue;var r=e.getBoundingClientRect();if(r.top<=y&&r.bottom>y){cur=ids[i];break}}
+ var L=document.querySelectorAll('a.lnk[href^="#"]');for(var j=0;j<L.length;j++){var on=cur&&L[j].getAttribute('href')==='#'+cur;if(on)L[j].setAttribute('aria-current','location');else L[j].removeAttribute('aria-current')}}
+function q(){if(!t)t=requestAnimationFrame(chk)}addEventListener('scroll',q,{passive:true});addEventListener('resize',q);q();})();
 </script>
 </body>
 </html>
