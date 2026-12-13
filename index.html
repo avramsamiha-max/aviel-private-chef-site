@@ -755,7 +755,7 @@ addEventListener('scroll',req,{passive:true});addEventListener('resize',()=>{las
 
 // header + floating
 const hdr=document.getElementById('hdr'),fwa=document.getElementById('fwa'),ct=document.getElementById('contatto');
-function ui(){const y=scrollY;hdr.classList.toggle('sc',y>30);const cr=ct.getBoundingClientRect();const inShow=(()=>{const r=sec.getBoundingClientRect();return r.top<innerHeight*.5&&r.bottom>innerHeight*.5})();const ob=document.getElementById('ordina').getBoundingClientRect(),inOrd=innerWidth<=640&&ob.top<innerHeight*.5&&ob.bottom>innerHeight*.5;fwa.classList.toggle('hide',y<innerHeight*.7||cr.top<innerHeight*.85||inShow||inOrd)}
+function ui(){const y=scrollY;hdr.classList.toggle('sc',y>30);const cr=ct.getBoundingClientRect();const inShow=(()=>{const r=sec.getBoundingClientRect();return r.top<innerHeight*.5&&r.bottom>innerHeight*.5})();const ob=document.getElementById('ordina').getBoundingClientRect(),inOrd=innerWidth<=640&&ob.top<innerHeight*.5&&ob.bottom>innerHeight*.5;const mb=document.getElementById('menu').getBoundingClientRect(),inMenu=innerWidth<=640&&mb.top<innerHeight*.85&&mb.bottom>innerHeight*.35;fwa.classList.toggle('hide',y<innerHeight*.7||cr.top<innerHeight*.85||inShow||inOrd||inMenu)}
 addEventListener('scroll',ui,{passive:true});ui();
 
 // scrollspy
