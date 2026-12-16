@@ -614,14 +614,15 @@ nav.top a[aria-current]{color:var(--gold2)}
   </div>
   <form class="f rv-in" id="frm" novalidate>
    <h3>השלמת ההזמנה</h3>
-   <p class="sub">כל השדות רשות. ההודעה נפתחת מוכנה לשליחה ב־WhatsApp.</p>
+   <p class="sub">שם וטלפון הם שדות חובה. ההודעה נפתחת מוכנה לשליחה ב־WhatsApp.</p>
    <div class="cart-in" id="cartin" hidden></div>
    <p class="nocart" id="nocart">עוד לא בחרתם פיצות. <a href="#ordina">לבחירת פיצות</a></p>
    <div class="fg">
-    <label>השם שלכם<input name="name" type="text" placeholder="שם" autocomplete="name"></label>
-    <label>מתי תרצו?<input name="when" type="text" placeholder="לדוגמה: שישי בצהריים"></label>
-    <label>עיר / אזור<input name="loc" type="text" placeholder="עיר" autocomplete="address-level2"></label>
-    <label>הערות ובקשות<input name="notes" type="text" placeholder="בלי בצל, פריכה במיוחד…"></label>
+    <label class="f-name">שם מלא<input name="name" type="text" placeholder="הכניסו שם מלא" autocomplete="name"></label>
+    <label class="f-phone">טלפון<input name="phone" type="tel" inputmode="tel" dir="ltr" placeholder="050-0000000" autocomplete="tel"></label>
+    <label class="f-when">מתי תרצו?<input name="when" type="text" placeholder="לדוגמה: שישי בצהריים"></label>
+    <label class="f-loc">עיר / אזור<input name="loc" type="text" placeholder="עיר" autocomplete="address-level2"></label>
+    <label class="f-notes">הערות<textarea name="notes" rows="2" placeholder="בקשות מיוחדות, אלרגיות…"></textarea></label>
    </div>
    <div class="ctot" id="ctot2" hidden><span>סה״כ</span><b id="ctotv2"></b></div>
    <a class="btn btn-p" id="wa" href="https://wa.me/972535874994" target="_blank" rel="noopener">שליחת ההזמנה ב־WhatsApp <span class="arr" aria-hidden="true">←</span></a>
@@ -797,8 +798,8 @@ const frm=document.getElementById('frm'),mail=document.getElementById('mail');
 function msg(){const fd=new FormData(frm),cart=(window.avielCart&&window.avielCart())||[];
  const parts=['היי אביאל, אני רוצה להזמין פיצות מהאתר 🍕'];
  if(cart.length)parts.push('ההזמנה שלי:\n'+cart.map(c=>'• '+c.n+(c.d?' ('+c.d+')':'')+' × '+c.q+' – ₪'+(c.p*c.q)).join('\n')+'\n\nסה״כ: ₪'+(window.avielTotal?window.avielTotal():0));
- const det=[],n=(fd.get('name')||'').trim(),w=(fd.get('when')||'').trim(),l=(fd.get('loc')||'').trim(),o=(fd.get('notes')||'').trim();
- if(n)det.push('שם: '+n);if(w)det.push('מתי: '+w);if(l)det.push('עיר / אזור: '+l);if(o)det.push('הערות: '+o);
+ const det=[],n=(fd.get('name')||'').trim(),ph=(fd.get('phone')||'').trim(),w=(fd.get('when')||'').trim(),l=(fd.get('loc')||'').trim(),o=(fd.get('notes')||'').trim(),dm=window.avielMode;
+ if(n)det.push('שם: '+n);if(ph)det.push('טלפון: '+ph);if(dm)det.push('קבלה: '+(dm==='del'?'משלוח':'איסוף עצמי'));if(w)det.push('מתי: '+w);if(l)det.push((dm==='del'?'כתובת למשלוח: ':'עיר / אזור: ')+l);if(o)det.push('הערות: '+o);
  if(det.length)parts.push(det.join('\n'));
  if(window.avielPaid&&cart.length){const tt=window.avielTotal?window.avielTotal():0;parts.push(window.avielPay==='cash'?'💵 תשלום במזומן במסירה: ₪'+tt:'💳 שילמתי בביט ₪'+tt)}
  return parts.join('\n\n')}
@@ -956,6 +957,14 @@ if(!RM&&matchMedia('(pointer:fine)').matches){document.querySelectorAll('.btn-p,
   <div class="osh-b">
    <ul class="osh-l" id="oshl"></ul>
    <div class="osh-e" id="oshe"><p>עוד לא בחרתם פיצות.</p><div><button type="button" data-go="#menu">לתפריט</button><button type="button" data-go="#ordina">לבניית פיצה</button></div></div>
+   <div class="ups" id="ups"><span aria-hidden="true">🍕</span><b>נדירים שאתם!</b><p>רוצים להוסיף עוד פיצה להזמנה?</p><button type="button" data-go="#menu">+ כן, הוסיפו עוד פיצה</button></div>
+   <div class="dlv" id="dlv">
+    <b class="pay-t">פרטי קבלת ההזמנה</b>
+    <div class="pay-o" role="radiogroup" aria-label="איך מקבלים"><button type="button" role="radio" data-mode="pick" aria-checked="true">🛍️ איסוף עצמי</button><button type="button" role="radio" data-mode="del" aria-checked="false">🛵 משלוח</button></div>
+    <span class="dl-l">מתי?</span>
+    <div class="pay-o tm" role="radiogroup" aria-label="מתי"><button type="button" role="radio" data-tm="now" aria-checked="true">הכי מהר שאפשר</button><button type="button" role="radio" data-tm="later" aria-checked="false">הזמנה עתידית</button></div>
+    <div class="dl-f" id="dlf" hidden><select id="dlday" aria-label="בחרו יום"></select><input id="dltime" type="time" aria-label="שעה" value="19:00"></div>
+   </div>
    <div class="osh-tot" id="osht"><span>סה״כ</span><b></b></div>
    <div class="bit" id="bit">
     <b class="pay-t">איך תשלמו?</b>
@@ -983,16 +992,25 @@ function draw(){const c=(window.avielCart&&window.avielCart())||[];L.innerHTML='
  c.forEach((it,i)=>{const li=document.createElement('li');li.innerHTML='<div><b></b><small></small></div><div class="qty"><button type="button">−</button><output></output><button type="button">+</button></div>';
   li.querySelector('b').textContent=it.n;li.querySelector('small').textContent=(it.d?it.d+' · ':'')+ils(it.p*it.q);li.querySelector('output').textContent=it.q;
   const [m,p]=li.querySelectorAll('button');m.setAttribute('aria-label','הפחתת '+it.n);p.setAttribute('aria-label','הוספת '+it.n);m.onclick=()=>window.avielQty(i,-1);p.onclick=()=>window.avielQty(i,1);L.appendChild(li)});
- E.hidden=!!c.length;L.hidden=!c.length;TT.hidden=!c.length;const tot=window.avielTotal?window.avielTotal():0;TT.querySelector('b').textContent=ils(tot);
+ E.hidden=!!c.length;L.hidden=!c.length;TT.hidden=!c.length;document.getElementById('ups').hidden=!c.length;document.getElementById('dlv').hidden=!c.length;const tot=window.avielTotal?window.avielTotal():0;TT.querySelector('b').textContent=ils(tot);
  const bt=document.getElementById('bit');bt.hidden=!c.length;sh.querySelectorAll('.pamt').forEach(x=>x.textContent=ils(tot));sh.classList.toggle('paid',!!c.length);window.avielPaid=open&&!!c.length;document.dispatchEvent(new Event('paychange'))}
-function show(){if(open)return;open=true;last=document.activeElement;draw();F.appendChild(frm);sh.hidden=false;document.documentElement.classList.add('osh-on');
+function show(){if(open)return;open=true;last=document.activeElement;draw();F.appendChild(frm);frm.insertBefore(document.getElementById('bit'),document.getElementById('ctot2'));syncWhen();syncMode();sh.hidden=false;document.documentElement.classList.add('osh-on');
  requestAnimationFrame(()=>sh.classList.add('on'));history.pushState({osh:1},'');setTimeout(()=>sh.querySelector('.osh-x').focus({preventScroll:true}),60)}
 function hide(fromPop){if(!open)return;open=false;window.avielPaid=false;document.dispatchEvent(new Event('paychange'));sh.classList.remove('on');document.documentElement.classList.remove('osh-on');
- setTimeout(()=>{sh.hidden=true;home.parentNode.insertBefore(frm,home.nextSibling)},280);if(!fromPop&&history.state&&history.state.osh)history.back();last&&last.focus&&last.focus({preventScroll:true})}
+ setTimeout(()=>{sh.hidden=true;F.parentNode.insertBefore(document.getElementById('bit'),F);home.parentNode.insertBefore(frm,home.nextSibling)},280);if(!fromPop&&history.state&&history.state.osh)history.back();last&&last.focus&&last.focus({preventScroll:true})}
 window.avielOrder=show;
-const BIT_LINK='';window.avielPay='bit';
+window.avielMode='pick';let tm='now';
+const DN=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'],dd=document.getElementById('dlday');
+for(let k=0;k<8;k++){const d=new Date();d.setDate(d.getDate()+k);const o=document.createElement('option');o.value=(k===0?'היום':k===1?'מחר':'יום '+DN[d.getDay()])+' '+d.getDate()+'.'+(d.getMonth()+1);o.textContent=o.value;dd.appendChild(o)}
+const W=frm.querySelector('input[name=when]'),LOC=frm.querySelector('input[name=loc]'),LL=frm.querySelector('.f-loc');
+function syncWhen(){if(!open)return;W.value=tm==='now'?'הכי מהר שאפשר':dd.value+' בשעה '+document.getElementById('dltime').value;W.dispatchEvent(new Event('input',{bubbles:true}))}
+function syncMode(){LL.firstChild.textContent=window.avielMode==='del'?'כתובת למשלוח':'עיר / אזור';LOC.placeholder=window.avielMode==='del'?'רחוב, מספר, עיר':'עיר';sh.classList.toggle('del',window.avielMode==='del');document.dispatchEvent(new Event('paychange'))}
+sh.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{window.avielMode=b.dataset.mode;sh.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-checked',String(x===b)));syncMode()});
+sh.querySelectorAll('[data-tm]').forEach(b=>b.onclick=()=>{tm=b.dataset.tm;sh.querySelectorAll('[data-tm]').forEach(x=>x.setAttribute('aria-checked',String(x===b)));document.getElementById('dlf').hidden=tm!=='later';syncWhen()});
+dd.onchange=syncWhen;document.getElementById('dltime').oninput=syncWhen;
+const BIT_LINK='https://www.bitpay.co.il/app/me/C8C65F88-F9D9-421C-AAF2-8542439D9530';window.avielPay='bit';
 const bg=document.getElementById('bitgo');if(BIT_LINK){bg.href=BIT_LINK;bg.hidden=false;document.getElementById('bitman').hidden=true}
-bg.addEventListener('click',()=>{try{navigator.clipboard.writeText(String(window.avielTotal?window.avielTotal():0))}catch(_){}});
+bg.addEventListener('click',()=>{try{navigator.clipboard.writeText(String(window.avielTotal?window.avielTotal():0)).catch(()=>{})}catch(_){}});
 sh.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>{window.avielPay=b.dataset.pay;sh.querySelectorAll('[data-pay]').forEach(x=>x.setAttribute('aria-checked',String(x===b)));
  sh.querySelector('.pay-bit').hidden=b.dataset.pay!=='bit';sh.querySelector('.pay-cash').hidden=b.dataset.pay!=='cash';document.dispatchEvent(new Event('paychange'))});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#contatto"]');if(a&&!sh.contains(a)){e.preventDefault();show();return}
@@ -1001,8 +1019,10 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href="#contatt
 addEventListener('popstate',()=>{if(open)hide(true)});
 addEventListener('keydown',e=>{if(open&&e.key==='Escape')hide()});
 document.addEventListener('cartchange',()=>{if(open)draw()});
-sh.addEventListener('click',e=>{const w=e.target.closest('#wa');if(!w)return;const n=frm.querySelector('input[name=name]');if(!n.value.trim()){e.preventDefault();n.closest('label').classList.add('need');n.focus();n.scrollIntoView({block:'center',behavior:'smooth'})}});
-frm.addEventListener('input',e=>{if(e.target.name==='name')e.target.closest('label').classList.remove('need')});
+sh.addEventListener('click',e=>{const w=e.target.closest('#wa');if(!w)return;const req=[frm.querySelector('input[name=name]'),frm.querySelector('input[name=phone]')];if(window.avielMode==='del')req.push(LOC);
+ const bad=req.filter(x=>x.value.trim().length<2);req.forEach(x=>x.closest('label').classList.toggle('need',bad.includes(x)));
+ if(bad.length){e.preventDefault();bad[0].focus();bad[0].scrollIntoView({block:'center',behavior:'smooth'})}});
+frm.addEventListener('input',e=>{const l=e.target.closest('label');if(l)l.classList.remove('need')});
 sh.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const v=b.dataset.copy==='ph'?'0535874994':String(window.avielTotal?window.avielTotal():0);
  try{await navigator.clipboard.writeText(v)}catch(_){const t=document.createElement('textarea');t.value=v;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(__){}t.remove()}
  const o=b.textContent;b.textContent='הועתק ✓';b.classList.add('ok');setTimeout(()=>{b.textContent=o;b.classList.remove('ok')},1600)});
@@ -1051,7 +1071,19 @@ html.osh-on{overflow:hidden}
 .bit-s button.ok{background:var(--gold);color:#1a1206}
 .bit-n{color:var(--muted);font-size:13px;line-height:1.5;margin-top:10px}
 .osh.paid form.f .alt{display:none}
-.osh label.need input{border-color:#e0705f}.osh label.need::after{content:'צריך לכתוב שם כדי לשלוח';color:#f0a090;font-size:13px}
+.osh label.need input{border-color:#e0705f}.osh label.need::after{content:'שדה חובה';color:#f0a090;font-size:13px}
+.osh .f-when{display:none}
+form.f>.bit{display:none}.osh form.f>.bit{display:block;margin-top:16px}
+.osh textarea,.fg textarea{min-height:64px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.25);padding:12px 14px;color:var(--cream);font:inherit;font-size:16px;resize:vertical}
+.fg textarea::placeholder{color:rgba(244,236,220,.35)}
+.ups{margin-top:12px;padding:16px;border-radius:16px;text-align:center;background:rgba(255,255,255,.04);border:1px solid rgba(201,164,106,.28)}
+.ups span{font-size:26px}.ups b{display:block;font-size:19px;color:var(--gold2);margin-top:2px}.ups p{color:var(--muted);font-size:14px;margin:2px 0 10px}
+.ups button{min-height:46px;padding:0 22px;border-radius:999px;border:0;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1206;font:inherit;font-weight:800;cursor:pointer}
+.dlv{margin-top:12px;padding:14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(201,164,106,.28)}
+.dl-l{display:block;font-size:14px;color:var(--muted);margin:2px 0 8px}
+.pay-o.tm button{min-height:46px;font-size:15px}
+.dl-f{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;margin-top:-4px}
+.dl-f select,.dl-f input{min-height:48px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--cream);padding:0 12px;font:inherit;font-size:16px;color-scheme:dark}
 </style>
 </body>
 </html>
