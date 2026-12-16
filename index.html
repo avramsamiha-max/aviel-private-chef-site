@@ -612,6 +612,7 @@ nav.top a[aria-current]{color:var(--gold2)}
     <a href="https://instagram.com/aviel_samia" target="_blank" rel="noopener"><small>INSTAGRAM</small><span>@aviel_samia</span></a>
    </div>
   </div>
+  <div class="ocard rv-in" id="ocard" aria-live="polite"></div>
   <form class="f rv-in" id="frm" novalidate>
    <h3>השלמת ההזמנה</h3>
    <p class="sub">שם וטלפון הם שדות חובה. ההודעה נפתחת מוכנה לשליחה ב־WhatsApp.</p>
@@ -879,7 +880,7 @@ function drawCart(){const ul=$('cartl');ul.innerHTML='';cart.forEach((c,i)=>{con
  document.dispatchEvent(new Event('cartchange'))}
 const sigs=$('sigs');(window.MENU||[]).forEach(m=>{const d=document.createElement('article');d.className='sigc';d.innerHTML='<img src="img/p/'+m.img+'-s.webp" alt="" width="480" height="480" loading="lazy"><div class="sgt"><h3></h3><span class="pr"></span></div><p></p><button type="button"></button>';d.querySelector('h3').textContent=m.he;d.querySelector('.pr').textContent=ils(m.pr);d.querySelector('p').textContent=m.d;const bt=d.querySelector('button');bt.dataset.n=m.he;const hid='sg-'+m.img;d.querySelector('h3').id=hid;bt.setAttribute('aria-describedby',hid);bt.onclick=()=>add(m.he,'',m.pr);sigs.appendChild(d)});
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
-window.avielCart=()=>cart;window.avielQty=(i,d)=>{const c=cart[i];if(!c)return;c.q+=d;if(c.q<1)cart.splice(i,1);save()};window.avielAdd=(n,pr)=>add(n,'',pr);
+window.avielCart=()=>cart;window.avielQty=(i,d)=>{const c=cart[i];if(!c)return;c.q+=d;if(c.q<1)cart.splice(i,1);save()};window.avielAdd=(n,pr)=>add(n,'',pr);window.avielSet=a=>{cart.length=0;a.forEach(x=>cart.push(Object.assign({},x)));save()};
 render();drawCart();
 })();
 </script>
@@ -956,7 +957,7 @@ if(!RM&&matchMedia('(pointer:fine)').matches){document.querySelectorAll('.btn-p,
   <div class="osh-h"><button type="button" class="osh-bk" id="oshbk" hidden aria-label="חזרה לעגלה"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="osh-hh"><small class="osh-st" id="oshst">שלב 1 מתוך 2</small><h2 id="osh-t">ההזמנה שלכם</h2></div><button type="button" class="osh-x" data-close aria-label="סגירה">✕</button></div>
   <div class="osh-b">
    <ul class="osh-l" id="oshl"></ul>
-   <div class="osh-e" id="oshe"><p>עוד לא בחרתם פיצות.</p><div><button type="button" data-go="#menu">לתפריט</button><button type="button" data-go="#ordina">לבניית פיצה</button></div></div>
+   <div class="osh-e" id="oshe"><div class="rord" id="oshre" hidden></div><p>עוד לא בחרתם פיצות.</p><div><button type="button" data-go="#menu">לתפריט</button><button type="button" data-go="#ordina">לבניית פיצה</button></div></div>
    <div class="ups" id="ups"><span>רוצים להוסיף עוד פיצה?</span><button type="button" data-go="#menu">+ הוספת פיצה</button></div>
    <div class="dlv" id="dlv">
     <b class="pay-t">פרטי קבלת ההזמנה</b>
@@ -981,6 +982,7 @@ if(!RM&&matchMedia('(pointer:fine)').matches){document.querySelectorAll('.btn-p,
     <div class="pay-cash" hidden><p>משלמים <b class="pamt">₪0</b> במזומן כשמקבלים את הפיצות. כתבו שם ולחצו למטה כדי לשלוח את ההזמנה.</p></div>
    </div>
    <div id="oshf"></div>
+   <div class="odone" id="oshdone" hidden></div>
   </div>
  </div>
 </div>
@@ -1001,9 +1003,9 @@ function go(n,push){const c=(window.avielCart&&window.avielCart())||[];if(n===2&
 window.avielStep=go;
 function show(st){if(open){go(st===2?2:1,st===2);return}open=true;last=document.activeElement;draw();F.appendChild(frm);frm.insertBefore(document.getElementById('bit'),document.getElementById('ctot2'));frm.querySelector('.fg').insertBefore(DLV,frm.querySelector('.f-loc'));syncWhen();syncMode();sh.hidden=false;document.documentElement.classList.add('osh-on');
  requestAnimationFrame(()=>sh.classList.add('on'));history.pushState({osh:1},'');go(st===2?2:1,st===2);setTimeout(()=>sh.querySelector('.osh-x').focus({preventScroll:true}),60)}
-function hide(fromPop){if(!open)return;open=false;window.avielPaid=false;document.dispatchEvent(new Event('paychange'));sh.classList.remove('on');document.documentElement.classList.remove('osh-on');
+function hide(fromPop){if(!open)return;open=false;setTimeout(()=>{sh.classList.remove('done');document.getElementById('oshdone').hidden=true;TI.textContent='ההזמנה שלכם'},300);window.avielPaid=false;document.dispatchEvent(new Event('paychange'));sh.classList.remove('on');document.documentElement.classList.remove('osh-on');
  setTimeout(()=>{sh.hidden=true;F.parentNode.insertBefore(document.getElementById('bit'),F);document.getElementById('osht').parentNode.insertBefore(DLV,document.getElementById('osht'));home.parentNode.insertBefore(frm,home.nextSibling)},280);if(!fromPop&&history.state&&history.state.osh)history.go(-history.state.osh);last&&last.focus&&last.focus({preventScroll:true})}
-window.avielOrder=show;
+window.avielOrder=show;window.avielSheet={draw:()=>draw(),title:t=>{TI.textContent=t;S2.textContent='';BK.hidden=true},frm:frm,mode:m=>{const b=sh.querySelector('[data-mode='+m+']');b&&b.click()}};
 window.avielMode='pick';let tm='now';
 const DN=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'],dd=document.getElementById('dlday');
 for(let k=0;k<8;k++){const d=new Date();d.setDate(d.getDate()+k);const o=document.createElement('option');o.value=(k===0?'היום':k===1?'מחר':'יום '+DN[d.getDay()])+' '+d.getDate()+'.'+(d.getMonth()+1);o.textContent=o.value;dd.appendChild(o)}
@@ -1027,7 +1029,8 @@ addEventListener('keydown',e=>{if(open&&e.key==='Escape')hide()});
 document.addEventListener('cartchange',()=>{if(open)draw()});
 sh.addEventListener('click',e=>{const w=e.target.closest('#wa');if(!w)return;const req=[frm.querySelector('input[name=name]'),frm.querySelector('input[name=phone]')];if(window.avielMode==='del')req.push(LOC);
  const bad=req.filter(x=>x.value.trim().length<2);req.forEach(x=>x.closest('label').classList.toggle('need',bad.includes(x)));
- if(bad.length){e.preventDefault();bad[0].focus();bad[0].scrollIntoView({block:'center',behavior:'smooth'})}});
+ if(bad.length){e.preventDefault();bad[0].focus();bad[0].scrollIntoView({block:'center',behavior:'smooth'});return}
+ const href=w.href;setTimeout(()=>window.avielDone&&window.avielDone(href),350)});
 frm.addEventListener('input',e=>{const l=e.target.closest('label');if(l)l.classList.remove('need')});
 sh.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const v=b.dataset.copy==='ph'?'0535874994':String(window.avielTotal?window.avielTotal():0);
  try{await navigator.clipboard.writeText(v)}catch(_){const t=document.createElement('textarea');t.value=v;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(__){}t.remove()}
@@ -1147,6 +1150,87 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)close()});
 .osh-nx{position:sticky;bottom:0;margin-top:16px;padding-top:6px;background:linear-gradient(180deg,transparent,#0a1b13 30%)}
 .osh-nx .btn{width:100%;min-height:56px;font-size:17px}
 .osh .fg .dlv{margin-top:4px}
+</style>
+<nav class="tbar" id="tbar" aria-label="ניווט מהיר">
+ <a href="#menu"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/></svg><span>תפריט</span></a>
+ <a href="#ordina"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="9.5" cy="10" r="1.2"/><circle cx="14.5" cy="9.5" r="1.2"/><circle cx="12.5" cy="14.5" r="1.2"/></svg><span>בנו פיצה</span></a>
+ <a href="#contatto" class="tb-o" id="tbo"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span id="tbot">ההזמנה</span><b id="tbob" hidden>0</b></a>
+</nav>
+<script>
+(()=>{const LS=localStorage,ils=n=>'₪'+n,$=i=>document.getElementById(i);
+const get=k=>{try{return JSON.parse(LS.getItem(k)||'null')}catch(_){return null}};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cart=()=>(window.avielCart&&window.avielCart())||[],tot=()=>window.avielTotal?window.avielTotal():0;
+function lines(a){return a.map(c=>'<li><span>'+esc(c.n)+(c.d?' <small>('+esc(c.d)+')</small>':'')+'</span><b>×'+c.q+'</b></li>').join('')}
+function reorderHTML(){const L=get('aviel-last');if(!L||!L.items||!L.items.length)return'';const t=L.items.reduce((a,c)=>a+c.p*c.q,0);
+ return '<b class="rord-t">ההזמנה הקודמת שלכם</b><ul>'+lines(L.items)+'</ul><button type="button" class="btn btn-p rord-go">להזמין שוב · '+ils(t)+'</button>'}
+function bindRe(root){const b=root.querySelector('.rord-go');if(b)b.onclick=()=>{const L=get('aviel-last');if(L){window.avielSet(L.items);window.avielOrder&&window.avielOrder(1)}}}
+function card(){const c=cart(),O=$('ocard');if(!O)return;
+ if(c.length){O.innerHTML='<h3>ההזמנה שלכם</h3><ul>'+lines(c)+'</ul><div class="oc-t"><span>סה״כ</span><b>'+ils(tot())+'</b></div><a class="btn btn-p" href="#contatto">להשלמת ההזמנה <span class="arr" aria-hidden="true">←</span></a><p class="oc-n">בוחרים איסוף או משלוח, ביט או מזומן, ושולחים ב־WhatsApp.</p>'}
+ else{const r=reorderHTML();O.innerHTML='<h3>ההזמנה שלכם</h3><p class="oc-e">עוד לא בחרתם פיצות.</p><div class="oc-b"><a class="btn btn-p" href="#menu">לתפריט</a><a class="btn btn-g" href="#ordina">לבניית פיצה</a></div>'+(r?'<div class="rord">'+r+'</div>':'');bindRe(O)}
+ const R=$('oshre');if(R){const r=reorderHTML();R.hidden=!r;R.innerHTML=r;bindRe(R)}
+ const n=c.reduce((a,x)=>a+x.q,0),bb=$('tbob');bb.hidden=!n;bb.textContent=n;$('tbot').textContent=n?ils(tot()):'ההזמנה';$('tbo').classList.toggle('has',!!n)}
+document.addEventListener('cartchange',card);card();
+// remember customer
+const S=window.avielSheet,F=S&&S.frm;
+function prefill(){const C=get('aviel-cust');if(!C||!F)return;[['name','name'],['phone','phone'],['loc','loc']].forEach(([f,k])=>{const i=F.querySelector('[name='+f+']');if(i&&!i.value&&C[k]){i.value=C[k];i.dispatchEvent(new Event('input',{bubbles:true}))}});if(C.mode==='del'&&window.avielMode!=='del')S.mode('del')}
+const _o=window.avielOrder;window.avielOrder=st=>{_o(st);prefill()};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#contatto"]');if(a)setTimeout(prefill,30)},true);
+window.avielDone=href=>{const c=cart();if(!c.length)return;const v=f=>{const i=F.querySelector('[name='+f+']');return i?i.value.trim():''};
+ try{LS.setItem('aviel-last',JSON.stringify({items:c.map(x=>({n:x.n,d:x.d,q:x.q,p:x.p})),t:Date.now()}));LS.setItem('aviel-cust',JSON.stringify({name:v('name'),phone:v('phone'),loc:v('loc'),mode:window.avielMode}))}catch(_){}
+ const T=tot(),pay=window.avielPay==='cash'?'מזומן במסירה':'ביט',mode=window.avielMode==='del'?'משלוח':'איסוף עצמי',when=v('when')||'הכי מהר שאפשר';
+ const D=$('oshdone');D.innerHTML='<div class="od-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>ההזמנה נשלחה</h3><p class="od-s">תודה '+esc(v('name').split(' ')[0])+'! ההזמנה נפתחה ב־WhatsApp. אחזור אליכם לאישור.</p>'+
+ '<ol class="od-st"><li class="on"><b>1</b>ההזמנה נשלחה</li><li><b>2</b>אישור ב־WhatsApp</li><li><b>3</b>הפיצה בטאבון</li></ol>'+
+ '<div class="od-sum"><ul>'+lines(c)+'</ul><div class="oc-t"><span>סה״כ</span><b>'+ils(T)+'</b></div><p>'+mode+' · '+esc(when)+' · תשלום: '+pay+'</p></div>'+
+ '<a class="od-re" href="'+esc(href)+'" target="_blank" rel="noopener">WhatsApp לא נפתח? שליחה שוב</a><button type="button" class="btn btn-p od-x" data-close>סגירה</button>';
+ window.avielSet([]);D.hidden=false;document.getElementById('osh').classList.add('done');S.title('ההזמנה נשלחה');D.parentNode.scrollTop=0};
+})();
+</script>
+<style id="tbar-css">
+.tbar{display:none}
+@media (max-width:699px){
+ .tbar{position:fixed;inset:auto 0 0 0;z-index:60;display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(8,18,13,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+ .tbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:50px;border-radius:14px;color:var(--muted);font-size:12.5px;font-weight:600;position:relative}
+ .tbar a .pi{width:22px;height:22px}
+ .tbar .tb-o{flex-direction:row;gap:8px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1206;font-size:15px;font-weight:800}
+ .tbar .tb-o .pi{color:#1a1206}
+ .tbar .tb-o b{min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#1a1206;color:var(--gold2);font-size:12.5px;display:grid;place-items:center}
+ .fwa{display:none!important}
+ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+ .adp{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+}
+#contatto form.f{display:none}
+.osh form.f{display:block}
+.ocard{padding:26px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));align-self:start}
+.ocard h3{font-size:24px;font-weight:800;margin-bottom:12px}
+.ocard ul,.od-sum ul,.rord ul{list-style:none;display:grid;gap:8px}
+.ocard li,.od-sum li,.rord li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);color:var(--cream);font-size:15.5px}
+.ocard li small,.od-sum li small,.rord li small{color:var(--muted);font-size:13px}
+.ocard li b,.od-sum li b,.rord li b{color:var(--gold2)}
+.oc-t{display:flex;justify-content:space-between;align-items:baseline;margin:12px 0 16px}.oc-t b{font-size:26px;color:var(--gold2)}
+.ocard .btn{width:100%}
+.oc-n{color:var(--muted);font-size:13.5px;margin-top:10px;text-align:center}
+.oc-e{color:var(--muted);margin-bottom:14px}
+.oc-b{display:grid;grid-template-columns:1fr 1fr;gap:10px}.oc-b .btn{padding:0 12px}
+.rord{margin-top:18px;padding:16px;border-radius:16px;border:1px solid rgba(201,164,106,.35);background:rgba(201,164,106,.06);text-align:start}
+.rord-t{display:block;color:var(--gold2);font-size:15px;margin-bottom:4px}
+.rord .btn{width:100%;margin-top:12px;min-height:48px}
+.osh-e div.rord{display:block;margin:0 0 16px}.osh-e .rord button.rord-go{width:100%;min-height:50px;border:0;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1206;font-weight:800;font-size:16px}
+.osh.done .osh-b>*:not(#oshdone){display:none!important}
+.osh.done .osh-st{display:none}
+.odone{text-align:center;padding:8px 0 4px}
+.od-ok{width:72px;height:72px;margin:6px auto 12px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,var(--gold2),var(--gold));box-shadow:0 10px 30px rgba(201,164,106,.35)}
+.od-ok svg{width:36px;height:36px;fill:none;stroke:#1a1206;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.odone h3{font-size:26px;font-weight:800}
+.od-s{color:var(--muted);margin:6px 0 16px;line-height:1.55}
+.od-st{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 16px;counter-reset:none}
+.od-st li{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.od-st b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--muted);font-size:14px}
+.od-st li.on{color:var(--cream)}.od-st li.on b{background:var(--gold);border-color:var(--gold);color:#1a1206}
+.od-sum{text-align:start;padding:14px 16px;border-radius:16px;background:rgba(0,0,0,.22);border:1px solid var(--line)}
+.od-sum .oc-t{margin:10px 0 4px}.od-sum p{color:var(--muted);font-size:14px}
+.od-re{display:inline-block;margin:16px 0 12px;color:var(--gold2);text-decoration:underline;text-underline-offset:3px;font-size:14.5px}
+.od-x{width:100%;min-height:54px}
 </style>
 </body>
 </html>
