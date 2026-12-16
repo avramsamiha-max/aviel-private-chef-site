@@ -597,7 +597,8 @@ html:not(.hero-in) .hero h1,html:not(.hero-in) .hero p,html:not(.hero-in) .hero 
    <h2 class="t" id="h-menu">התפריט</h2>
    <p class="lead">שמונה פיצות, כל אחת עם הסיפור שלה. לוחצים על הוספה, וממשיכים לבחור.</p>
   </div>
-  <div class="deal rv-in" id="deal"></div>
+  <div class="dcard rv-in" id="dcard"></div>
+  <div class="deal" id="deal" hidden></div>
   <div class="sigs" id="sigs"></div>
   <p class="mnote rv-in">רוצים להוסיף משהו? תוספת על כל הפיצה ₪7, על חצי פיצה ₪4. כתבו לי בהערות, או <a href="#ordina">הרכיבו פיצה משלכם</a>.</p>
  </div>
@@ -1376,6 +1377,82 @@ document.addEventListener('cartchange',()=>setTimeout(up,0));document.addEventLi
 .ng-l img{width:48px;height:48px;border-radius:50%}.ng-l span{font-size:12.5px;line-height:1.2;text-align:center}.ng-l b{font-size:13px;color:var(--gold2)}
 @media (max-width:380px){.tr-c{width:38px;height:38px}.tr-g{width:50px;height:50px}}
 .toast{z-index:300}
+</style>
+<div class="dbm" id="dbm" hidden role="dialog" aria-modal="true" aria-labelledby="dbm-t">
+ <div class="dbm-bg" data-dclose></div>
+ <div class="dbm-p">
+  <div class="dbm-h"><div><small id="dbm-s">שלב 1 מתוך 3</small><h2 id="dbm-t">עסקית יום הפיצה</h2></div><button type="button" class="osh-x" data-dclose aria-label="סגירה">✕</button></div>
+  <div class="dbm-slots" id="dbm-slots"></div>
+  <div class="dbm-b"><p class="dbm-q" id="dbm-q">בחרו פיצה ראשונה</p><ul class="dbm-l" id="dbm-l"></ul></div>
+  <div class="dbm-f"><div class="dbm-tot"><span>סה״כ לעסקית</span><b id="dbm-tot">₪0</b><small>+ פוקאצ׳ה מתנה</small></div><button type="button" class="btn btn-p" id="dbm-go" disabled>בחרו עוד 3 פיצות</button></div>
+ </div>
+</div>
+<script>
+(()=>{const $=i=>document.getElementById(i),M=()=>window.MENU||[],N=3,esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const GIFT='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9c-1.5-3-5-4-5-1.5S10 9 12 9zm0 0c1.5-3 5-4 5-1.5S14 9 12 9z"/></svg>';
+const ORD=['הראשונה','השנייה','השלישית'];let pick=[],last=null;
+function card(){const m=M();if(!m.length)return;const min=m.reduce((a,x)=>Math.min(a,x.pr),1e9)*N,ims=[m[0],m[1],m[3]||m[2]];
+ $('dcard').innerHTML='<div class="dc-img">'+ims.map((x,k)=>'<img src="img/p/'+x.img+'-s.webp" alt="" style="--k:'+k+'">').join('')+'<span class="dc-gift">'+GIFT+'<b>פוקאצ׳ה<br>מתנה</b></span></div>'+
+ '<div class="dc-txt"><span class="dc-tag">רק ביום הפיצה</span><h3>עסקית יום הפיצה</h3><ul><li><b>3 פיצות</b> לבחירה מכל התפריט</li><li><b>פוקאצ׳ה מתנה</b> מהטאבון</li></ul><div class="dc-pr"><small>החל מ־</small><b>₪'+min+'</b></div><button type="button" class="btn btn-p" id="dc-go">להרכבת העסקית <span class="arr" aria-hidden="true">←</span></button></div>';
+ $('dc-go').onclick=open}
+function slots(){let h='';for(let k=0;k<N;k++){const x=pick[k];h+='<button type="button" class="ds'+(x?' on':'')+(k===pick.length?' cur':'')+'" data-k="'+k+'" '+(x?'aria-label="הסרת '+esc(x.he)+'"':'tabindex="-1"')+'>'+(x?'<img src="img/p/'+x.img+'-s.webp" alt=""><i>✕</i>':'<em>'+(k+1)+'</em>')+'<small>'+(x?esc(x.he.replace('פיצה ','')):'פיצה '+(k+1))+'</small></button>'}
+ h+='<span class="ds-eq">+</span><span class="ds-g'+(pick.length>=N?' got':'')+'">'+GIFT+'<small>פוקאצ׳ה</small></span>';$('dbm-slots').innerHTML=h;
+ $('dbm-slots').querySelectorAll('.ds.on').forEach(b=>b.onclick=()=>{pick.splice(+b.dataset.k,1);sync()})}
+function list(){$('dbm-l').innerHTML=M().map((x,i)=>{const c=pick.filter(p=>p===x).length;return '<li><img src="img/p/'+x.img+'-s.webp" alt="" loading="lazy"><div><b>'+esc(x.he)+'</b><small>'+esc(x.d)+'</small></div><button type="button" data-i="'+i+'" '+(pick.length>=N?'disabled':'')+'><span>₪'+x.pr+'</span>'+(c?'<em>×'+c+'</em>':'')+'<i>+</i></button></li>'}).join('');
+ $('dbm-l').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(pick.length>=N)return;pick.push(M()[+b.dataset.i]);sync();if(pick.length===N){document.querySelector('.dbm-b').scrollTo({top:0,behavior:'smooth'});$('dbm-go').focus({preventScroll:true})}})}
+function sync(){const n=pick.length,t=pick.reduce((a,x)=>a+x.pr,0);slots();list();$('dbm-s').textContent=n>=N?'העסקית מוכנה':'שלב '+(n+1)+' מתוך '+N;
+ $('dbm-q').innerHTML=n>=N?'<b>מעולה!</b> 3 פיצות + פוקאצ׳ה מתנה. אפשר להוסיף להזמנה.':'בחרו את הפיצה '+ORD[n];
+ $('dbm-tot').textContent='₪'+t;const g=$('dbm-go');g.disabled=n<N;g.textContent=n<N?'בחרו עוד '+(N-n===1?'פיצה אחת':(N-n)+' פיצות'):'הוספה להזמנה · ₪'+t;$('dbm').classList.toggle('full',n>=N)}
+function open(){pick=[];last=document.activeElement;sync();const D=$('dbm');D.hidden=false;document.documentElement.classList.add('osh-on');requestAnimationFrame(()=>D.classList.add('on'));history.pushState({dbm:1},'')}
+function close(fromPop){const D=$('dbm');if(D.hidden)return;D.classList.remove('on');document.documentElement.classList.remove('osh-on');setTimeout(()=>{D.hidden=true},260);if(!fromPop&&history.state&&history.state.dbm)history.back();last&&last.focus&&last.focus({preventScroll:true})}
+document.addEventListener('click',e=>{if(e.target.closest('[data-dclose]'))close()});addEventListener('popstate',()=>{if(!$('dbm').hidden)close(true)});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dbm').hidden)close()});
+$('dbm-go').onclick=()=>{if(pick.length<N)return;window.avielAddQuiet=true;pick.forEach(x=>window.avielAdd(x.he,x.pr));window.avielAddQuiet=false;close();setTimeout(()=>{window.avielOrder&&window.avielOrder(1);window.avielToast&&window.avielToast('העסקית נוספה · הפוקאצ׳ה מתנה בפנים 🎁')},320)};
+card();window.avielDeal=open;
+})();
+</script>
+<style id="dcard-css">
+.dcard{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:clamp(16px,4vw,40px);max-width:880px;margin:26px auto 6px;padding:clamp(18px,3vw,30px);border-radius:26px;border:1px solid rgba(201,164,106,.55);background:radial-gradient(110% 120% at 0% 0%,rgba(201,164,106,.22),rgba(201,164,106,.03) 55%),#0c1a12;box-shadow:0 30px 60px -30px rgba(0,0,0,.7);overflow:hidden}
+.dc-img{position:relative;height:clamp(170px,26vw,250px)}
+.dc-img img{position:absolute;width:clamp(120px,17vw,175px);aspect-ratio:1;border-radius:50%;filter:drop-shadow(0 16px 20px rgba(0,0,0,.55));top:50%;left:50%}
+.dc-img img[style*="--k:0"]{transform:translate(-95%,-58%) rotate(-12deg)}.dc-img img[style*="--k:1"]{transform:translate(-50%,-38%);z-index:2}.dc-img img[style*="--k:2"]{transform:translate(-5%,-62%) rotate(10deg)}
+.dc-gift{position:absolute;z-index:3;left:4%;bottom:2%;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:16px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1206;box-shadow:0 10px 24px -6px rgba(0,0,0,.6);transform:rotate(-4deg)}
+.dc-gift svg{width:26px;height:26px;fill:none;stroke:#1a1206;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.dc-gift b{font-size:13px;line-height:1.1;font-weight:800}
+.dc-tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;color:#1a1206;background:var(--gold2);border-radius:999px;padding:3px 11px}
+.dc-txt h3{font-size:clamp(24px,3.2vw,34px);font-weight:800;margin:10px 0 8px;line-height:1.1}
+.dc-txt ul{list-style:none;display:grid;gap:6px;color:var(--muted);font-size:15.5px}.dc-txt li::before{content:'✓';color:var(--gold2);font-weight:800;margin-inline-end:8px}.dc-txt li b{color:var(--cream)}
+.dc-pr{display:flex;align-items:baseline;gap:6px;margin:14px 0}.dc-pr small{color:var(--muted);font-size:14px}.dc-pr b{font-size:34px;font-weight:800;color:var(--gold2)}
+.dc-txt .btn{width:100%}
+@media (max-width:700px){.dcard{grid-template-columns:1fr;text-align:center}.dc-txt ul{justify-items:center}.dc-pr{justify-content:center}.dc-img{height:180px}}
+/* builder modal */
+.dbm{position:fixed;inset:0;z-index:125;display:flex;align-items:flex-end;justify-content:center}
+.dbm-bg{position:absolute;inset:0;background:rgba(3,9,6,.74);backdrop-filter:blur(4px);opacity:0;transition:opacity .26s}.dbm.on .dbm-bg{opacity:1}
+.dbm-p{position:relative;width:min(600px,100%);max-height:94dvh;display:flex;flex-direction:column;background:linear-gradient(180deg,#10281c,#0a1b13);border:1px solid var(--line);border-bottom:0;border-radius:24px 24px 0 0;transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.dbm.on .dbm-p{transform:none}
+@media (min-width:700px){.dbm{align-items:center}.dbm-p{border-radius:24px;border-bottom:1px solid var(--line);transform:translateY(30px);opacity:0;transition:transform .3s,opacity .3s}.dbm.on .dbm-p{opacity:1}}
+.dbm-h{display:flex;justify-content:space-between;align-items:center;padding:16px 20px 10px}.dbm-h small{color:var(--gold2);font-size:12.5px;letter-spacing:.04em}.dbm-h h2{font-size:22px;font-weight:800}
+.dbm-slots{display:flex;align-items:flex-start;justify-content:center;gap:10px;padding:6px 16px 14px;border-bottom:1px solid var(--line)}
+.ds{display:flex;flex-direction:column;align-items:center;gap:5px;width:70px;border:0;background:none;color:var(--muted);font:inherit;cursor:default;padding:0}
+.ds>em,.ds>img{width:60px;height:60px;border-radius:50%}.ds>em{display:grid;place-items:center;border:1.5px dashed rgba(201,164,106,.5);font-style:normal;font-weight:700;color:rgba(201,164,106,.75)}
+.ds.cur>em{border-style:solid;border-color:var(--gold2);color:var(--gold2);box-shadow:0 0 0 4px rgba(201,164,106,.15);animation:dsP 1.4s ease-in-out infinite}@keyframes dsP{50%{box-shadow:0 0 0 7px rgba(201,164,106,.08)}}
+.ds.on{cursor:pointer;position:relative}.ds.on>img{border:1.5px solid var(--gold2);animation:dsIn .35s cubic-bezier(.2,1.5,.4,1)}@keyframes dsIn{from{transform:scale(.4)}}
+.ds.on i{position:absolute;top:-2px;left:2px;width:20px;height:20px;border-radius:50%;background:#1a1206;border:1px solid var(--gold);color:var(--gold2);font-style:normal;font-size:10px;display:grid;place-items:center}
+.ds small{font-size:11.5px;line-height:1.15;text-align:center;max-width:70px}.ds.on small{color:var(--cream)}
+.ds-eq{align-self:center;margin-top:-18px;color:var(--gold2);font-weight:800;font-size:20px}
+.ds-g{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:62px;height:62px;border-radius:16px;border:1.5px solid rgba(201,164,106,.4);color:var(--muted);transition:all .35s}.ds-g svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7}.ds-g small{font-size:10.5px;font-weight:700}
+.ds-g.got{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1206;border-color:var(--gold2);box-shadow:0 0 22px rgba(232,197,138,.5);animation:trPop .6s cubic-bezier(.2,1.6,.4,1)}
+.dbm-b{overflow:auto;padding:12px 16px 8px;-webkit-overflow-scrolling:touch}
+.dbm-q{font-size:15px;color:var(--cream);margin-bottom:10px}.dbm-q b{color:var(--gold2)}
+.dbm-l{list-style:none;display:grid;gap:8px}
+.dbm-l li{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;padding:8px 10px;border-radius:14px;background:rgba(0,0,0,.22);border:1px solid rgba(201,164,106,.12)}
+.dbm-l img{width:58px;height:58px;border-radius:50%}.dbm-l b{display:block;font-size:15.5px}.dbm-l small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--muted);font-size:12.5px;line-height:1.4}
+.dbm-l button{position:relative;display:flex;align-items:center;gap:8px;min-height:42px;padding:0 6px 0 12px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold2);font:inherit;font-weight:700;cursor:pointer}
+.dbm-l button i{width:30px;height:30px;border-radius:50%;background:var(--gold);color:#1a1206;font-style:normal;font-size:20px;display:grid;place-items:center}
+.dbm-l button em{position:absolute;top:-8px;left:-6px;font-style:normal;font-size:11px;background:var(--cream);color:#1a1206;border-radius:999px;padding:1px 6px}
+.dbm-l button:disabled{opacity:.35;cursor:not-allowed}
+.dbm-f{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#0a1b13}
+.dbm-tot span{display:block;font-size:12px;color:var(--muted)}.dbm-tot b{font-size:22px;color:var(--gold2)}.dbm-tot small{display:block;font-size:11.5px;color:var(--gold2)}
+.dbm-f .btn{min-height:54px;font-size:16px}.dbm-f .btn:disabled{background:#1d2620;color:var(--muted);border:1px solid var(--line);box-shadow:none;cursor:not-allowed}
+.dbm.full .dbm-f .btn{animation:dsGo 1.2s ease-in-out 2}@keyframes dsGo{50%{transform:scale(1.03)}}
 </style>
 </body>
 </html>
