@@ -597,6 +597,7 @@ html:not(.hero-in) .hero h1,html:not(.hero-in) .hero p,html:not(.hero-in) .hero 
    <h2 class="t" id="h-menu">התפריט</h2>
    <p class="lead">שמונה פיצות, כל אחת עם הסיפור שלה. לוחצים על הוספה, וממשיכים לבחור.</p>
   </div>
+  <div class="deal rv-in" id="deal"><div class="deal-i"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9c-1.5-3-5-4-5-1.5S10 9 12 9zm0 0c1.5-3 5-4 5-1.5S14 9 12 9z"/></svg></div><div><small>המבצע של יום הפיצה</small><b>3 פיצות ומעלה = פוקאצ׳ה מתנה</b><span id="dealp">מוסיפים 3 פיצות להזמנה, והפוקאצ׳ה עליי.</span></div><div class="deal-bar"><i id="dealb"></i></div></div>
   <div class="sigs" id="sigs"></div>
   <p class="mnote rv-in">רוצים להוסיף משהו? תוספת על כל הפיצה ₪7, על חצי פיצה ₪4. כתבו לי בהערות, או <a href="#ordina">הרכיבו פיצה משלכם</a>.</p>
  </div>
@@ -839,7 +840,9 @@ snd.onclick=()=>{v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play().catch(()
 const frm=document.getElementById('frm'),mail=document.getElementById('mail');
 function msg(){const fd=new FormData(frm),cart=(window.avielCart&&window.avielCart())||[];
  const parts=['היי אביאל, אני רוצה להזמין פיצות מהאתר 🍕'];
+ const pzq=cart.reduce((a,c)=>a+c.q,0);
  if(cart.length)parts.push('ההזמנה שלי:\n'+cart.map(c=>'• '+c.n+(c.d?' ('+c.d+')':'')+' × '+c.q+' – ₪'+(c.p*c.q)).join('\n')+'\n\nסה״כ: ₪'+(window.avielTotal?window.avielTotal():0));
+ if(pzq>=3)parts.push('🎁 פוקאצ׳ה מתנה (מבצע 3 פיצות ומעלה)');
  const det=[],n=(fd.get('name')||'').trim(),ph=(fd.get('phone')||'').trim(),w=(fd.get('when')||'').trim(),l=(fd.get('loc')||'').trim(),o=(fd.get('notes')||'').trim(),dm=window.avielMode;
  if(n)det.push('שם: '+n);if(ph)det.push('טלפון: '+ph);if(dm)det.push('קבלה: '+(dm==='del'?'משלוח':'איסוף עצמי'));if(w)det.push('מתי: '+w);if(l)det.push((dm==='del'?'כתובת למשלוח: ':'עיר / אזור: ')+l);if(o)det.push('הערות: '+o);
  if(det.length)parts.push(det.join('\n'));
@@ -1022,6 +1025,7 @@ if(!RM&&matchMedia('(pointer:fine)').matches){document.querySelectorAll('.btn-p,
     <div class="pay-o tm" role="radiogroup" aria-label="מתי"><button type="button" role="radio" data-tm="now" aria-checked="true">הכי מהר שאפשר</button><button type="button" role="radio" data-tm="later" aria-checked="false">בשעה מסוימת היום</button></div>
     <div class="dl-f" id="dlf" hidden><select id="dlslot" aria-label="בחרו שעה להיום"></select></div>
    </div>
+   <div class="dprog" id="dprog"></div>
    <div class="osh-tot" id="osht"><span>סה״כ <button type="button" class="osh-ed" id="oshed">עריכת ההזמנה</button></span><b></b></div>
    <div class="osh-nx" id="oshnx"><button type="button" class="btn btn-p" id="oshgo">להמשך: פרטים ותשלום · <span class="pamt">₪0</span> <span class="arr" aria-hidden="true">←</span></button></div>
    <div class="bit" id="bit">
@@ -1161,6 +1165,7 @@ form.f>.bit{display:none}.osh form.f>.bit{display:block;margin-top:16px}
   <button type="button" class="adp-x" aria-label="סגירה">✕</button>
   <div class="adp-top"><div class="adp-i" id="adp-i"></div><div><small><svg class="pi ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>נוספה להזמנה</small><b id="adp-n"></b><span id="adp-d"></span></div>
    <div class="qty"><button type="button" data-q="-1" aria-label="הפחתה">−</button><output id="adp-q">1</output><button type="button" data-q="1" aria-label="הוספה">+</button></div></div>
+  <div class="dprog" id="adpprog"></div>
   <div class="adp-a"><button type="button" class="btn adp-more">הוספת פיצה נוספת</button><button type="button" class="btn btn-p adp-go">להשלמת ההזמנה · <span id="adp-t">₪0</span></button></div>
  </div>
 </div>
@@ -1312,6 +1317,37 @@ up();setInterval(up,60000)})();
 .dl-l small{color:var(--gold2);font-size:13px}
 .dl-n{display:none;color:var(--gold2);font-size:13.5px;margin:-4px 0 10px}.osh.del .dl-n{display:block}
 .dl-f{grid-template-columns:1fr}
+</style>
+<script>
+(()=>{const GIFT=3,$=i=>document.getElementById(i),SVG=document.querySelector('#deal .deal-i').innerHTML;
+function up(){const c=(window.avielCart&&window.avielCart())||[],n=c.reduce((a,x)=>a+x.q,0),left=Math.max(0,GIFT-n),pc=Math.min(100,n/GIFT*100);
+ const txt=n>=GIFT?'<b>פוקאצ׳ה מתנה נוספה להזמנה</b>':n===0?'3 פיצות ומעלה = פוקאצ׳ה מתנה':'עוד '+(left===1?'פיצה אחת':left+' פיצות')+' ופוקאצ׳ה מתנה';
+ ['dprog','adpprog'].forEach(id=>{const e=$(id);if(!e)return;e.hidden=!n;e.classList.toggle('got',n>=GIFT);e.innerHTML='<span class="dp-i">'+SVG+'</span><span class="dp-t">'+txt+'</span><span class="dp-b"><i style="width:'+pc+'%"></i></span>'});
+ const b=$('dealb');if(b)b.style.width=pc+'%';const dp=$('dealp');if(dp)dp.textContent=n>=GIFT?'יש! הפוקאצ׳ה מתנה כבר בהזמנה שלכם.':n?'יש לכם '+n+' בהזמנה. עוד '+(left===1?'פיצה אחת':left+' פיצות')+' והפוקאצ׳ה עליי.':'מוסיפים 3 פיצות להזמנה, והפוקאצ׳ה עליי.';
+ $('deal').classList.toggle('got',n>=GIFT);
+ const L=$('oshl');if(L){let g=L.querySelector('.gift');if(n>=GIFT){if(!g){g=document.createElement('li');g.className='gift';g.innerHTML='<div><b>פוקאצ׳ה</b><small>מתנה · מבצע 3 פיצות ומעלה</small></div><span class="gift-p">₪0</span>'}L.appendChild(g)}else if(g)g.remove()}}
+document.addEventListener('cartchange',()=>setTimeout(up,0));document.addEventListener('paychange',()=>setTimeout(up,0));up();
+})();
+</script>
+<style id="deal-css">
+.deal{position:relative;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin:26px auto 0;max-width:720px;padding:18px 22px 22px;border-radius:20px;border:1px solid rgba(201,164,106,.5);background:linear-gradient(120deg,rgba(201,164,106,.16),rgba(201,164,106,.04) 60%);overflow:hidden}
+.deal-i{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,var(--gold2),var(--gold))}.deal-i .pi{width:28px;height:28px;color:#1a1206;stroke-width:1.8}
+.deal small{display:block;font-size:12.5px;letter-spacing:.06em;color:var(--gold2);font-weight:600}
+.deal b{display:block;font-size:clamp(18px,2.4vw,22px);font-weight:800;color:var(--cream);margin:2px 0}
+.deal span{color:var(--muted);font-size:14.5px}
+.deal-bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.06)}.deal-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .5s cubic-bezier(.2,.8,.2,1);margin-inline-start:auto}
+.deal.got{border-color:var(--gold2);box-shadow:0 0 0 1px var(--gold2) inset,0 12px 40px -12px rgba(201,164,106,.5)}
+.dprog{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"i t" "b b";align-items:center;gap:6px 10px;margin-top:12px;padding:10px 12px;border-radius:14px;background:rgba(201,164,106,.08);border:1px solid rgba(201,164,106,.3);font-size:14.5px;color:var(--cream)}
+.dprog[hidden]{display:none}
+.dp-i{grid-area:i;display:grid;place-items:center}.dp-i .pi{width:22px;height:22px}
+.dp-t{grid-area:t}.dp-t b{color:var(--gold2)}
+.dp-b{grid-area:b;height:5px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;display:flex;justify-content:flex-start}.dp-b i{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.dprog.got{border-color:var(--gold2);background:rgba(201,164,106,.16)}
+.adp .dprog{margin-top:12px}
+.osh-l li.gift{border:1px dashed var(--gold2);background:rgba(201,164,106,.08)}
+.osh-l li.gift small{color:var(--gold2)}.gift-p{color:var(--gold2);font-weight:800}
+.osh.s2 .dprog{display:none}
+@media (max-width:560px){.deal{grid-template-columns:44px 1fr;gap:12px;padding:14px 14px 18px}.deal-i{width:44px;height:44px}.deal-i .pi{width:23px;height:23px}}
 </style>
 </body>
 </html>
