@@ -478,11 +478,11 @@ nav.top a[aria-current]{color:var(--gold2)}
 .bins{display:flex!important;flex-direction:column;gap:8px;overflow:visible!important;margin-inline:0!important;padding:0!important}
 .bins h3{display:block!important}
 .bhint{font-size:13px;color:var(--muted);margin:-2px 0 4px}
-.bins .bin{display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:10px;row-gap:7px;align-items:center;aspect-ratio:auto;min-height:0;flex:none;padding:9px 10px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--cream,#f4ecdf);box-shadow:none;cursor:default;transform:none;transition:border-color .2s,background .2s}
+.bins .bin{display:grid;grid-template-columns:52px 1fr;grid-template-rows:auto auto;column-gap:10px;row-gap:7px;align-items:center;aspect-ratio:auto;min-height:0;flex:none;padding:9px 10px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--cream,#f4ecdf);box-shadow:none;cursor:default;transform:none;transition:border-color .2s,background .2s}
 .bins .bin::after{display:none!important}
 .bins .bin.on{border-color:var(--gold);background:rgba(201,164,106,.12)}
-.bins .bimg{grid-row:1/3;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#f3ead9,#d8ccb6);display:grid;place-items:center;box-shadow:inset 0 -3px 6px rgba(0,0,0,.15)}
-.bins .bimg img{width:34px!important;height:34px;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.bins .bimg{grid-row:1/3;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#f3ead9,#d8ccb6);display:grid;place-items:center;box-shadow:inset 0 -3px 6px rgba(0,0,0,.15)}
+.bins .bimg img{width:46px!important;height:46px;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
 .bins .bn{font-size:15px;font-weight:600;text-align:start;line-height:1.2}
 .bins .seg{display:flex;gap:5px}
 .bins .seg button{flex:1;min-height:36px;padding:3px 4px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.18);color:inherit;font:inherit;font-size:13px;font-weight:600;line-height:1.1;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;transition:background .15s,border-color .15s}
@@ -491,7 +491,7 @@ nav.top a[aria-current]{color:var(--gold2)}
 .bins .seg button[aria-pressed=true] small{opacity:.9}
 .bins .seg button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 @media (max-width:1100px){.bld{grid-template-columns:1fr 1fr}.bins{display:grid!important;grid-template-columns:1fr 1fr}.bins h3,.bhint{grid-column:1/-1}}
-@media (max-width:640px){.bld{grid-template-columns:1fr}.bins{display:flex!important}.bins .bin{grid-template-columns:40px 1fr auto;grid-template-rows:auto;padding:7px 9px}.bins .bimg{grid-row:auto;width:40px;height:40px}.bins .bimg img{width:30px!important;height:30px}.bins .bn{font-size:14.5px}.bins .seg button{min-width:50px;min-height:38px;padding:2px 3px;font-size:12.5px}.bins .bin{padding:5px 8px}.bins{gap:6px}.bins h3{display:none!important}.bhint{margin:0;text-align:center}.box{width:min(68vw,33svh,300px)!important}
+@media (max-width:640px){.bld{grid-template-columns:1fr}.bins{display:flex!important}.bins .bin{grid-template-columns:46px 1fr auto;grid-template-rows:auto;padding:7px 9px}.bins .bimg{grid-row:auto;width:46px;height:46px}.bins .bimg img{width:40px!important;height:40px}.bins .bn{font-size:14.5px}.bins .seg button{min-width:50px;min-height:38px;padding:2px 3px;font-size:12.5px}.bins .bin{padding:5px 8px}.bins{gap:6px}.bins h3{display:none!important}.bhint{margin:0;text-align:center}.box{width:min(68vw,33svh,300px)!important}
  .toast{top:calc(var(--hh,64px) + 10px)!important;bottom:auto!important;transform:translate(-50%,-12px)!important}.toast.on{transform:translate(-50%,0)!important}}
 .toast{top:calc(var(--hh,64px) + 14px);bottom:auto;transform:translate(-50%,-14px)}.toast.on{transform:translate(-50%,0)}
 </style>
@@ -811,17 +811,17 @@ frm.addEventListener('submit',e=>{e.preventDefault();document.getElementById('wa
 const NS='http://www.w3.org/2000/svg';
 const BASES=[{k:'tom',n:'רוטב עגבניות'},{k:'cream',n:'רוטב שמנת'}];
 const BIMG={tom:'img/b/base-tom.webp',cream:'img/b/base-cream.webp'};
-const SPR={tomato:['img/b/tomato-0.webp','img/b/tomato-1.webp','img/b/tomato-2.webp'],onion:['img/b/onion-0.webp','img/b/onion-1.webp','img/b/onion-2.webp','img/b/onion-3.webp'],garlic:['img/b/garlic-0.webp','img/b/garlic-1.webp','img/b/garlic-2.webp','img/b/garlic-3.webp'],mush:['img/b/mush-0.webp','img/b/mush-1.webp','img/b/mush-2.webp','img/b/mush-3.webp','img/b/mush-4.webp','img/b/mush-5.webp'],sweet:['img/b/sweet-0.webp','img/b/sweet-1.webp','img/b/sweet-2.webp']};
+const SPR={tomato:['img/b/tomato-0.webp','img/b/tomato-1.webp','img/b/tomato-2.webp'],onion:['img/b/onion-0.webp','img/b/onion-1.webp','img/b/onion-2.webp','img/b/onion-3.webp','img/b/onion-4.webp'],garlic:['img/b/garlic-0.webp','img/b/garlic-1.webp','img/b/garlic-2.webp','img/b/garlic-3.webp'],mush:['img/b/mush-0.webp','img/b/mush-1.webp','img/b/mush-2.webp','img/b/mush-3.webp','img/b/mush-4.webp','img/b/mush-5.webp'],sweet:['img/b/sweet-0.webp','img/b/sweet-1.webp','img/b/sweet-2.webp','img/b/sweet-3.webp']};
 let PF=null;const pts=(n,r0,r1,off=0)=>{const N=PF?n*2:n,q=Array.from({length:N},(_,i)=>{const a=i*2.39996+off,r=r0+(r1-r0)*Math.sqrt((i+.5)/N);return [200+Math.cos(a)*r,200+Math.sin(a)*r,(i*47+off*90)%360]});return PF?q.filter(([x])=>PF==='A'?x>208:x<192):q};
 const G=(x,y,k,r,inner)=>'<g class="tp"><g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+Math.round(r)+') scale('+k+')">'+inner+'</g></g>';
 const SP=(k,s)=>(p,i)=>{const src=SPR[k][i%SPR[k].length],z=s*(.88+((i*37)%25)/100);return G(p[0],p[1],1,p[2]+i*61,'<image href="'+src+'" x="'+(-z/2)+'" y="'+(-z/2)+'" width="'+z+'" height="'+z+'"/>')};
 const T=[
  {k:'moz',n:'מוצרלה',draw:()=>[]},
- {k:'tomato',n:'עגבניות שרי',draw:()=>pts(9,34,118,2.1).map(SP('tomato',46))},
- {k:'onion',n:'בצל סגול',draw:()=>pts(11,30,122,.7).map(SP('onion',42))},
- {k:'garlic',n:'שום קונפי',draw:()=>pts(10,30,120,2.8).map(SP('garlic',19))},
- {k:'mush',n:'פטריות',draw:()=>pts(9,34,118,1.7).map(SP('mush',66))},
- {k:'sweet',n:'בטטה צלויה',draw:()=>pts(14,26,122,.4).map(SP('sweet',46))},
+ {k:'tomato',n:'עגבניות שרי',draw:()=>pts(9,34,118,2.1).map(SP('tomato',54))},
+ {k:'onion',n:'בצל סגול',draw:()=>pts(10,30,122,.7).map(SP('onion',58))},
+ {k:'garlic',n:'שום קונפי',draw:()=>pts(9,30,120,2.8).map(SP('garlic',36))},
+ {k:'mush',n:'פטריות',draw:()=>pts(9,34,118,1.7).map(SP('mush',72))},
+ {k:'sweet',n:'בטטה צלויה',draw:()=>pts(12,26,122,.4).map(SP('sweet',58))},
 ];
 const SIG=[['פיצה מרגריטה','margherita'],['פיצה קפרזה','pizza-balsamic'],['פיצה איטליה הקטנה','italia-piccola'],['פיצה דולצ׳ה־סאלטו','sweet-potato'],['פיצה שמנת פטריות וכמהין','portobello'],['פיצה בוראטה','burrata'],['פיצה בצליקה','white-dark'],['פיצה פולנטה','enoki']];
 const $=id=>document.getElementById(id);
@@ -831,7 +831,7 @@ let cart=[];try{cart=JSON.parse(localStorage.getItem('aviel-order')||'[]')}catch
 const nm=k=>T.find(x=>x.k===k).n+(side[k]&&side[k]!=='all'?' (חצי '+(side[k]==='A'?'א׳':'ב׳')+')':'');
 function render(anim){
  const b=BASES.find(x=>x.k===base),B=box.classList.contains('baked');
- let h='<svg viewBox="0 0 400 400"><defs><filter id="tsh" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.4" flood-color="#2a1206" flood-opacity=".45"/></filter></defs>';
+ let h='<svg viewBox="0 0 400 400"><defs><filter id="tsh" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="2.4" stdDeviation="2.2" flood-color="#2a1206" flood-opacity=".55"/></filter></defs>';
  h+='<clipPath id="bcl"><circle cx="200" cy="200" r="'+(base==='cream'?191:198)+'"/></clipPath><image href="'+BIMG[base]+'" x="0" y="0" width="400" height="400" clip-path="url(#bcl)"/>';
  const order=['sweet','mush','onion','tomato','garlic'];
  h+='<g filter="url(#tsh)">';
@@ -877,7 +877,7 @@ function drawCart(){const ul=$('cartl');ul.innerHTML='';cart.forEach((c,i)=>{con
  document.dispatchEvent(new Event('cartchange'))}
 const sigs=$('sigs');(window.MENU||[]).forEach(m=>{const d=document.createElement('article');d.className='sigc';d.innerHTML='<img src="img/p/'+m.img+'-s.webp" alt="" width="480" height="480" loading="lazy"><div class="sgt"><h3></h3><span class="pr"></span></div><p></p><button type="button"></button>';d.querySelector('h3').textContent=m.he;d.querySelector('.pr').textContent=ils(m.pr);d.querySelector('p').textContent=m.d;const bt=d.querySelector('button');bt.dataset.n=m.he;const hid='sg-'+m.img;d.querySelector('h3').id=hid;bt.setAttribute('aria-describedby',hid);bt.onclick=()=>{add(m.he,'',m.pr);toast(m.he+' נוספה להזמנה')};sigs.appendChild(d)});
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
-window.avielCart=()=>cart;window.avielAdd=(n,pr)=>{add(n,'',pr);toast(n+' נוספה להזמנה')};
+window.avielCart=()=>cart;window.avielQty=(i,d)=>{const c=cart[i];if(!c)return;c.q+=d;if(c.q<1)cart.splice(i,1);save()};window.avielAdd=(n,pr)=>{add(n,'',pr);toast(n+' נוספה להזמנה')};
 render();drawCart();
 })();
 </script>
@@ -948,5 +948,66 @@ if(!RM&&matchMedia('(pointer:fine)').matches){document.querySelectorAll('.btn-p,
 })();
 </script>
 
+<div class="osh" id="osh" role="dialog" aria-modal="true" aria-labelledby="osh-t" hidden>
+ <div class="osh-bg" data-close></div>
+ <div class="osh-p">
+  <div class="osh-h"><h2 id="osh-t">ההזמנה שלכם</h2><button type="button" class="osh-x" data-close aria-label="סגירה">✕</button></div>
+  <div class="osh-b">
+   <ul class="osh-l" id="oshl"></ul>
+   <div class="osh-e" id="oshe"><p>עוד לא בחרתם פיצות.</p><div><button type="button" data-go="#menu">לתפריט</button><button type="button" data-go="#ordina">לבניית פיצה</button></div></div>
+   <div class="osh-tot" id="osht"><span>סה״כ</span><b></b></div>
+   <div id="oshf"></div>
+  </div>
+ </div>
+</div>
+<script>
+(()=>{
+const sh=document.getElementById('osh'),frm=document.getElementById('frm'),home=document.createComment('frm-home'),L=document.getElementById('oshl'),E=document.getElementById('oshe'),TT=document.getElementById('osht'),F=document.getElementById('oshf');
+frm.parentNode.insertBefore(home,frm);
+const ils=n=>'₪'+n;let open=false,last=null;
+function draw(){const c=(window.avielCart&&window.avielCart())||[];L.innerHTML='';
+ c.forEach((it,i)=>{const li=document.createElement('li');li.innerHTML='<div><b></b><small></small></div><div class="qty"><button type="button">−</button><output></output><button type="button">+</button></div>';
+  li.querySelector('b').textContent=it.n;li.querySelector('small').textContent=(it.d?it.d+' · ':'')+ils(it.p*it.q);li.querySelector('output').textContent=it.q;
+  const [m,p]=li.querySelectorAll('button');m.setAttribute('aria-label','הפחתת '+it.n);p.setAttribute('aria-label','הוספת '+it.n);m.onclick=()=>window.avielQty(i,-1);p.onclick=()=>window.avielQty(i,1);L.appendChild(li)});
+ E.hidden=!!c.length;L.hidden=!c.length;TT.hidden=!c.length;TT.querySelector('b').textContent=ils(window.avielTotal?window.avielTotal():0)}
+function show(){if(open)return;open=true;last=document.activeElement;draw();F.appendChild(frm);sh.hidden=false;document.documentElement.classList.add('osh-on');
+ requestAnimationFrame(()=>sh.classList.add('on'));history.pushState({osh:1},'');setTimeout(()=>sh.querySelector('.osh-x').focus({preventScroll:true}),60)}
+function hide(fromPop){if(!open)return;open=false;sh.classList.remove('on');document.documentElement.classList.remove('osh-on');
+ setTimeout(()=>{sh.hidden=true;home.parentNode.insertBefore(frm,home.nextSibling)},280);if(!fromPop&&history.state&&history.state.osh)history.back();last&&last.focus&&last.focus({preventScroll:true})}
+window.avielOrder=show;
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#contatto"]');if(a&&!sh.contains(a)){e.preventDefault();show();return}
+ if(e.target.closest('[data-close]')){hide();return}
+ const g=e.target.closest('[data-go]');if(g&&sh.contains(g)){const t=g.dataset.go;hide();setTimeout(()=>document.querySelector(t).scrollIntoView({behavior:'smooth'}),300)}},true);
+addEventListener('popstate',()=>{if(open)hide(true)});
+addEventListener('keydown',e=>{if(open&&e.key==='Escape')hide()});
+document.addEventListener('cartchange',()=>{if(open)draw()});
+if(location.hash==='#order')show();
+})();
+</script>
+<style id="osh-css">
+.osh{position:fixed;inset:0;z-index:120;display:flex;align-items:flex-end;justify-content:center}
+.osh-bg{position:absolute;inset:0;background:rgba(3,9,6,.72);backdrop-filter:blur(4px);opacity:0;transition:opacity .28s}
+.osh-p{position:relative;width:min(560px,100%);max-height:94dvh;display:flex;flex-direction:column;background:linear-gradient(180deg,#10281c,#0a1b13);border:1px solid var(--line);border-bottom:0;border-radius:24px 24px 0 0;box-shadow:0 -20px 60px rgba(0,0,0,.6);transform:translateY(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.osh.on .osh-bg{opacity:1}.osh.on .osh-p{transform:none}
+@media (min-width:700px){.osh{align-items:center}.osh-p{border-radius:24px;border-bottom:1px solid var(--line);transform:translateY(30px);opacity:0;transition:transform .3s,opacity .3s}.osh.on .osh-p{opacity:1}}
+html.osh-on{overflow:hidden}
+.osh-h{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 12px;border-bottom:1px solid var(--line)}
+.osh-h h2{font-size:22px;font-weight:800}
+.osh-x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.04);cursor:pointer;font-size:16px}
+.osh-b{overflow:auto;padding:14px 20px calc(16px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+.osh-l{list-style:none;display:grid;gap:8px}
+.osh-l li{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:11px 12px;border-radius:14px;background:rgba(0,0,0,.22);border:1px solid rgba(201,164,106,.12)}
+.osh-l b{font-size:15px;font-weight:700}.osh-l small{display:block;color:var(--muted);font-size:13px;line-height:1.4;margin-top:2px}
+.osh-e{text-align:center;padding:8px 0 4px;color:var(--muted)}.osh-e div{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.osh-e button{min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold2);font-weight:600;cursor:pointer}
+.osh-tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding:12px 4px 2px;border-top:1px dashed var(--line);font-size:16px}
+.osh-tot b{font-size:26px;color:var(--gold2)}
+.osh form.f{background:none;border:0;padding:0;margin-top:8px;backdrop-filter:none;opacity:1!important;transform:none!important}
+.osh form.f h3,.osh form.f .sub,.osh #cartin,.osh #nocart,.osh #ctot2{display:none!important}
+.osh .fg{grid-template-columns:1fr;gap:10px;margin-top:10px}
+.osh .fg label:first-child{color:var(--cream);font-weight:600}
+.osh form.f #wa{position:sticky;bottom:0;margin-top:16px;min-height:56px;font-size:17px;box-shadow:0 -10px 24px 6px #0a1b13}
+.osh form.f .alt{margin-top:10px}
+</style>
 </body>
 </html>
