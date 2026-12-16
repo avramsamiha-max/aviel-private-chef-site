@@ -473,6 +473,28 @@ nav.top a[aria-current]{color:var(--gold2)}
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}.rv-in{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FoodEstablishment", "name": "Aviel Pizza", "servesCuisine": ["Pizza", "Italian"], "telephone": "+972-53-587-4994", "sameAs": ["https://instagram.com/aviel_samia"], "image": "og.jpg", "priceRange": "₪55–₪89", "hasMenu": {"@type": "Menu", "name": "תפריט הפיצות", "hasMenuSection": [{"@type": "MenuSection", "name": "פיצות מהטאבון", "hasMenuItem": [{"@type": "MenuItem", "name": "פיצה מרגריטה", "description": "רוטב עגבניות סאן מרזנו איטלקי, מוצרלה איכותית, בזיליקום טרי ושמן זית.", "suitableForDiet": "https://schema.org/VegetarianDiet", "offers": {"@type": "Offer", "price": "55", "priceCurrency": "ILS"}}, {"@type": "MenuItem", "name": "פיצה קפרזה", "description": "רוטב עגבניות, מוצרלה איכותית, עגבניות שרי, שום קונפי, בצל סגול וקרם בלסמי מצומצם.", "suitableForDiet": "https://schema.org/VegetarianDiet", "offers": {"@type": "Offer", "price": "70", "priceCurrency": "ILS"}}, {"@type": "MenuItem", "name": "פיצה איטליה הקטנה", "description": "שילוב של רוטב פסטו ורוטב מרגריטה, מוצרלה איכותית, בצל סגול, עגבניות שרי ושום קונפי.", "suitableForDiet": "https://schema.org/VegetarianDiet", "offers": {"@type": "Offer", "price": "70", "priceCurrency": "ILS"}}, {"@type": "MenuItem", "name": "פיצה דולצ׳ה־סאלטו", "description": "קרם שום קונפי, מוצרלה איכותית, בטטה צלויה, גבינת ברינזה ושקדים קלויים.", "suitableForDiet": "https://schema.org/VegetarianDiet", "offers": {"@type": "Offer", "price": "70", "priceCurrency": "ILS"}}, {"@type": "MenuItem", "name": "פיצה שמנת פטריות וכמהין", "description": "רוטב שמנת עשיר, קרם כמהין, פטריות פורטבלו ומוצרלה טרייה.", "suitableForDiet": "https://schema.org/VegetarianDiet", "offers": {"@type": "Offer", "price": "70", "priceCurrency": "ILS"}}, {"@type": "MenuItem", "name": "פיצה בוראטה", "description": "רוטב עגבניות, עגבניות שרי, שום קונפי, בצל סגול, קרם בלסמי ובוראטה טרייה.", "suitableForDiet": "https://schema.org/VegetarianDiet", "offers": {"@type": "Offer", "price": "89", "priceCurrency": "ILS"}}, {"@type": "MenuItem", "name": "פיצה בצליקה", "description": "רוטב שמנת עשיר, בצל מקורמל, מוצרלה טרייה, גבינה בולגרית וזילוף דבש.", "suitableForDiet": "https://schema.org/VegetarianDiet", "offers": {"@type": "Offer", "price": "70", "priceCurrency": "ILS"}}, {"@type": "MenuItem", "name": "פיצה פולנטה", "description": "בסיס פולנטה קרמי, פטריות, קרם כמהין ומוצרלה טרייה.", "suitableForDiet": "https://schema.org/VegetarianDiet", "offers": {"@type": "Offer", "price": "70", "priceCurrency": "ILS"}}]}]}}</script>
+<style id="bins-v2">
+.bld{grid-template-columns:300px 1fr 340px}
+.bins{display:flex!important;flex-direction:column;gap:8px;overflow:visible!important;margin-inline:0!important;padding:0!important}
+.bins h3{display:block!important}
+.bhint{font-size:13px;color:var(--muted);margin:-2px 0 4px}
+.bins .bin{display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:10px;row-gap:7px;align-items:center;aspect-ratio:auto;min-height:0;flex:none;padding:9px 10px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--cream,#f4ecdf);box-shadow:none;cursor:default;transform:none;transition:border-color .2s,background .2s}
+.bins .bin::after{display:none!important}
+.bins .bin.on{border-color:var(--gold);background:rgba(201,164,106,.12)}
+.bins .bimg{grid-row:1/3;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#f3ead9,#d8ccb6);display:grid;place-items:center;box-shadow:inset 0 -3px 6px rgba(0,0,0,.15)}
+.bins .bimg img{width:34px!important;height:34px;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.bins .bn{font-size:15px;font-weight:600;text-align:start;line-height:1.2}
+.bins .seg{display:flex;gap:5px}
+.bins .seg button{flex:1;min-height:36px;padding:3px 4px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.18);color:inherit;font:inherit;font-size:13px;font-weight:600;line-height:1.1;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;transition:background .15s,border-color .15s}
+.bins .seg button small{font-size:11px;font-weight:500;opacity:.75;direction:ltr;color:inherit}
+.bins .seg button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1a1206}
+.bins .seg button[aria-pressed=true] small{opacity:.9}
+.bins .seg button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+@media (max-width:1100px){.bld{grid-template-columns:1fr 1fr}.bins{display:grid!important;grid-template-columns:1fr 1fr}.bins h3,.bhint{grid-column:1/-1}}
+@media (max-width:640px){.bld{grid-template-columns:1fr}.bins{display:flex!important}.bins .bin{grid-template-columns:40px 1fr auto;grid-template-rows:auto;padding:7px 9px}.bins .bimg{grid-row:auto;width:40px;height:40px}.bins .bimg img{width:30px!important;height:30px}.bins .bn{font-size:14.5px}.bins .seg button{min-width:50px;min-height:38px;padding:2px 3px;font-size:12.5px}.bins .bin{padding:5px 8px}.bins{gap:6px}.bins h3{display:none!important}.bhint{margin:0;text-align:center}.box{width:min(68vw,33svh,300px)!important}
+ .toast{top:calc(var(--hh,64px) + 10px)!important;bottom:auto!important;transform:translate(-50%,-12px)!important}.toast.on{transform:translate(-50%,0)!important}}
+.toast{top:calc(var(--hh,64px) + 14px);bottom:auto;transform:translate(-50%,-14px)}.toast.on{transform:translate(-50%,0)}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">דלגו לתוכן</a>
@@ -547,7 +569,7 @@ nav.top a[aria-current]{color:var(--gold2)}
    <p class="lead">פותחים את הקופסה, בוחרים רוטב, מעמיסים תוספות ומכניסים לטאבון. בסיס עם רוטב ומוצרלה ב־₪55, תוספת על כל הפיצה ₪7 ועל חצי פיצה ₪4.</p>
   </div>
   <div class="bld">
-   <div class="bins" id="bins" role="group" aria-label="תוספות"><h3>תוספות · ₪7 · חצי ₪4</h3><div class="where" id="where" role="group" aria-label="איפה לשים את התוספת"><span>איפה לשים?</span><button type="button" data-m="all" aria-pressed="true">כל הפיצה</button><button type="button" data-m="A" aria-pressed="false">חצי א׳</button><button type="button" data-m="B" aria-pressed="false">חצי ב׳</button></div></div>
+   <div class="bins" id="bins" role="group" aria-label="תוספות"><h3>תוספות</h3><p class="bhint">על כל הפיצה ₪7 · על חצי ₪4. לחיצה נוספת מורידה.</p></div>
    <div class="boxw">
     <div class="bases" id="bases" role="group" aria-label="בסיס הפיצה"></div>
     <div class="box" id="box">
@@ -822,20 +844,23 @@ function render(anim){
  if(anim&&anim!=='x'){pzv.querySelectorAll('.tp').forEach((e,i)=>{if(e.style.animation!=='none')e.style.animationDelay=(i*45)+'ms'})}
 }
 BASES.forEach(b=>{const x=document.createElement('button');x.type='button';x.textContent=b.n;x.setAttribute('aria-pressed',b.k===base);x.onclick=()=>{if(busy)return;if(box.classList.contains('ready'))next();if(!opened)openBox();base=b.k;bases.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',y===x));render()};bases.appendChild(x)});
-T.filter(t=>t.k!=='moz').forEach(t=>{const x=document.createElement('button');x.type='button';x.className='bin';x.setAttribute('aria-pressed','false');x.dataset.k=t.k;x.innerHTML='<img src="'+SPR[t.k][0]+'" alt="" width="48" height="48"><span>'+t.n+'</span><small>+₪7 · ½ ₪4</small>';x.onclick=()=>{if(busy)return;if(box.classList.contains('ready'))next();if(!opened)openBox();const has=sel.includes(t.k),on=!(has&&side[t.k]===mode);if(on){if(!has)sel=[...sel,t.k];side[t.k]=mode}else{sel=sel.filter(k=>k!==t.k);delete side[t.k]}x.setAttribute('aria-pressed',on);x.dataset.side=on?mode:'';render(on?t.k:null)};bins.appendChild(x)});
-function setMode(m){mode=m;document.querySelectorAll('#where button').forEach(y=>y.setAttribute('aria-pressed',y.dataset.m===m))}
-document.querySelectorAll('#where button').forEach(w=>w.onclick=()=>setMode(w.dataset.m));
+const PL=[['all','כולה',TP],['A','חצי א׳',HP],['B','חצי ב׳',HP]];
+T.filter(t=>t.k!=='moz').forEach(t=>{const x=document.createElement('div');x.className='bin';x.dataset.k=t.k;x.setAttribute('role','group');x.setAttribute('aria-label',t.n);
+ x.innerHTML='<span class="bimg"><img src="'+SPR[t.k][0]+'" alt="" width="44" height="44"></span><span class="bn">'+t.n+'</span><span class="seg">'+PL.map(([m,l,pr])=>'<button type="button" data-m="'+m+'" aria-pressed="false" aria-label="'+t.n+' '+(m==='all'?'על כל הפיצה':'על '+l)+'">'+l+'<small>₪'+pr+'</small></button>').join('')+'</span>';
+ x.querySelectorAll('.seg button').forEach(bt=>bt.onclick=()=>{if(busy)return;if(box.classList.contains('ready'))next();if(!opened)openBox();const m=bt.dataset.m,on=side[t.k]!==m;if(on){if(!sel.includes(t.k))sel=[...sel,t.k];side[t.k]=m}else{sel=sel.filter(k=>k!==t.k);delete side[t.k]}syncBins();render(on?t.k:null)});
+ bins.appendChild(x)});
+function syncBins(){bins.querySelectorAll('.bin').forEach(x=>{const v=side[x.dataset.k]||'';x.dataset.side=v;x.classList.toggle('on',!!v);x.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===v)))})}
 function openBox(){opened=true;box.classList.add('open');bOpen.hidden=true;bBake.hidden=false;bClr.hidden=false;render()}
 bOpen.onclick=()=>box.classList.contains('ready')?next():openBox();box.addEventListener('click',()=>{if(!opened&&!busy)openBox()});
 if('IntersectionObserver' in window&&matchMedia('(max-width:640px)').matches){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!opened&&!busy){setTimeout(()=>{if(!opened&&!busy)openBox()},350);io.disconnect()}})},{threshold:.7});io.observe(box)}
-bClr.onclick=()=>{setMode('all');box.classList.remove('baked','ready');sel=[];side={};bins.querySelectorAll('.bin').forEach(x=>x.dataset.side='');base='tom';box.classList.remove('baked');bins.querySelectorAll('.bin').forEach(b=>b.setAttribute('aria-pressed','false'));bases.querySelectorAll('button').forEach((y,i)=>y.setAttribute('aria-pressed',i===0));render()};
+bClr.onclick=()=>{box.classList.remove('baked','ready');sel=[];side={};syncBins();base='tom';bases.querySelectorAll('button').forEach((y,i)=>y.setAttribute('aria-pressed',i===0));render()};
 bBake.onclick=()=>{if(busy)return;busy=true;const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const b=BASES.find(x=>x.k===base),desc=b.n+', מוצרלה'+(sel.length?', '+sel.map(nm).join(', '):''),price=cprice();
  box.classList.add('baking');setTimeout(()=>{box.classList.add('baked');render('x')},RM?0:800);
  setTimeout(()=>{box.classList.remove('baking');box.classList.add('ready');add('פיצה בהרכבה אישית',desc,price);toast('הפיצה מוכנה ונכנסה להזמנה');
   bsum.innerHTML='<b>מוכנה! 🔥</b> <span></span>';bsum.querySelector('span').textContent='ככה היא תצא מהטאבון · '+ils(price)+' · נוספה להזמנה';
   bBake.hidden=true;bClr.hidden=true;bOpen.hidden=false;bOpen.textContent='לפיצה הבאה';busy=false},RM?60:1800)};
-function next(){setMode('all');sel=[];side={};bins.querySelectorAll('.bin').forEach(x=>x.dataset.side='');base='tom';box.classList.remove('baked','ready');bins.querySelectorAll('.bin').forEach(x=>x.setAttribute('aria-pressed','false'));bases.querySelectorAll('button').forEach((y,i)=>y.setAttribute('aria-pressed',i===0));bOpen.hidden=true;bBake.hidden=false;bClr.hidden=false;render()}
+function next(){sel=[];side={};syncBins();base='tom';box.classList.remove('baked','ready');bases.querySelectorAll('button').forEach((y,i)=>y.setAttribute('aria-pressed',i===0));bOpen.hidden=true;bBake.hidden=false;bClr.hidden=false;render()}
 const mp=n=>{const m=(window.MENU||[]).find(x=>x.he===n);return m?m.pr:BP};
 cart.forEach(c=>{if(!c.p)c.p=c.d?BP+TP*Math.max(0,c.d.split(',').length-2):mp(c.n)});
 function add(name,desc,price){const f=cart.find(c=>c.n===name&&c.d===desc);if(f)f.q++;else cart.push({n:name,d:desc,q:1,p:price||mp(name)});save()}
