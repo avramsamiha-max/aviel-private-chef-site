@@ -597,7 +597,7 @@ html:not(.hero-in) .hero h1,html:not(.hero-in) .hero p,html:not(.hero-in) .hero 
    <h2 class="t" id="h-menu">התפריט</h2>
    <p class="lead">שמונה פיצות, כל אחת עם הסיפור שלה. לוחצים על הוספה, וממשיכים לבחור.</p>
   </div>
-  <div class="deal rv-in" id="deal"><div class="deal-i"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9c-1.5-3-5-4-5-1.5S10 9 12 9zm0 0c1.5-3 5-4 5-1.5S14 9 12 9z"/></svg></div><div><small>המבצע של יום הפיצה</small><b>3 פיצות ומעלה = פוקאצ׳ה מתנה</b><span id="dealp">מוסיפים 3 פיצות להזמנה, והפוקאצ׳ה עליי.</span></div><div class="deal-bar"><i id="dealb"></i></div></div>
+  <div class="deal rv-in" id="deal"></div>
   <div class="sigs" id="sigs"></div>
   <p class="mnote rv-in">רוצים להוסיף משהו? תוספת על כל הפיצה ₪7, על חצי פיצה ₪4. כתבו לי בהערות, או <a href="#ordina">הרכיבו פיצה משלכם</a>.</p>
  </div>
@@ -924,7 +924,7 @@ function drawCart(){const ul=$('cartl');ul.innerHTML='';cart.forEach((c,i)=>{con
  document.dispatchEvent(new Event('cartchange'))}
 const sigs=$('sigs');(window.MENU||[]).forEach(m=>{const d=document.createElement('article');d.className='sigc';d.innerHTML='<img src="img/p/'+m.img+'-s.webp" alt="" width="480" height="480" loading="lazy"><div class="sgt"><h3></h3><span class="pr"></span></div><p></p><button type="button"></button>';d.querySelector('h3').textContent=m.he;d.querySelector('.pr').textContent=ils(m.pr);d.querySelector('p').textContent=m.d;const bt=d.querySelector('button');bt.dataset.n=m.he;const hid='sg-'+m.img;d.querySelector('h3').id=hid;bt.setAttribute('aria-describedby',hid);bt.onclick=()=>add(m.he,'',m.pr);sigs.appendChild(d)});
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
-window.avielCart=()=>cart;window.avielQty=(i,d)=>{const c=cart[i];if(!c)return;c.q+=d;if(c.q<1)cart.splice(i,1);save()};window.avielAdd=(n,pr)=>add(n,'',pr);window.avielSet=a=>{cart.length=0;a.forEach(x=>cart.push(Object.assign({},x)));save()};
+window.avielCart=()=>cart;window.avielQty=(i,d)=>{const c=cart[i];if(!c)return;c.q+=d;if(c.q<1)cart.splice(i,1);save()};window.avielAdd=(n,pr)=>add(n,'',pr);window.avielToast=m=>toast(m);window.avielSet=a=>{cart.length=0;a.forEach(x=>cart.push(Object.assign({},x)));save()};
 render();drawCart();
 })();
 </script>
@@ -1025,7 +1025,7 @@ if(!RM&&matchMedia('(pointer:fine)').matches){document.querySelectorAll('.btn-p,
     <div class="pay-o tm" role="radiogroup" aria-label="מתי"><button type="button" role="radio" data-tm="now" aria-checked="true">הכי מהר שאפשר</button><button type="button" role="radio" data-tm="later" aria-checked="false">בשעה מסוימת היום</button></div>
     <div class="dl-f" id="dlf" hidden><select id="dlslot" aria-label="בחרו שעה להיום"></select></div>
    </div>
-   <div class="dprog" id="dprog"></div>
+   <div class="tray-w" id="shtray"></div>
    <div class="osh-tot" id="osht"><span>סה״כ <button type="button" class="osh-ed" id="oshed">עריכת ההזמנה</button></span><b></b></div>
    <div class="osh-nx" id="oshnx"><button type="button" class="btn btn-p" id="oshgo">להמשך: פרטים ותשלום · <span class="pamt">₪0</span> <span class="arr" aria-hidden="true">←</span></button></div>
    <div class="bit" id="bit">
@@ -1041,6 +1041,7 @@ if(!RM&&matchMedia('(pointer:fine)').matches){document.querySelectorAll('.btn-p,
     </div>
     <div class="pay-cash" hidden><p>משלמים <b class="pamt">₪0</b> במזומן כשמקבלים את הפיצות. כתבו שם ולחצו למטה כדי לשלוח את ההזמנה.</p></div>
    </div>
+   <div class="nudge" id="nudge" hidden></div>
    <div class="oclosed" id="oclosed" hidden></div>
    <div id="oshf"></div>
    <div class="odone" id="oshdone" hidden></div>
@@ -1165,7 +1166,7 @@ form.f>.bit{display:none}.osh form.f>.bit{display:block;margin-top:16px}
   <button type="button" class="adp-x" aria-label="סגירה">✕</button>
   <div class="adp-top"><div class="adp-i" id="adp-i"></div><div><small><svg class="pi ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>נוספה להזמנה</small><b id="adp-n"></b><span id="adp-d"></span></div>
    <div class="qty"><button type="button" data-q="-1" aria-label="הפחתה">−</button><output id="adp-q">1</output><button type="button" data-q="1" aria-label="הוספה">+</button></div></div>
-  <div class="dprog" id="adpprog"></div>
+  <div class="tray-w" id="adptray"></div>
   <div class="adp-a"><button type="button" class="btn adp-more">הוספת פיצה נוספת</button><button type="button" class="btn btn-p adp-go">להשלמת ההזמנה · <span id="adp-t">₪0</span></button></div>
  </div>
 </div>
@@ -1174,7 +1175,7 @@ form.f>.bit{display:none}.osh form.f>.bit{display:block;margin-top:16px}
 const idx=()=>{const c=window.avielCart();return c.findIndex(x=>x.n===cur.n&&x.d===cur.d)};
 function sync(){if(!cur)return;const c=window.avielCart(),i=idx();if(i<0){close();return}const it=c[i];Q.value=Q.textContent=it.q;D.textContent='₪'+it.p*it.q;T.textContent='₪'+(window.avielTotal?window.avielTotal():0)}
 function close(){P.classList.remove('on');clearTimeout(tm);tm=setTimeout(()=>{P.hidden=true},260);cur=null}
-document.addEventListener('itemadded',e=>{if(document.documentElement.classList.contains('osh-on'))return;cur=e.detail;N.textContent=cur.n;
+document.addEventListener('itemadded',e=>{if(document.documentElement.classList.contains('osh-on')||window.avielAddQuiet)return;cur=e.detail;N.textContent=cur.n;
  const m=(window.MENU||[]).find(x=>x.he===cur.n);I.innerHTML=m?'<img src="img/p/'+m.img+'-s.webp" alt="" width="64" height="64">':'<svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1.3"/><circle cx="14.5" cy="9" r="1.3"/><circle cx="13" cy="14.5" r="1.3"/></svg>';
  sync();clearTimeout(tm);P.hidden=false;requestAnimationFrame(()=>P.classList.add('on'))});
 document.addEventListener('cartchange',sync);
@@ -1318,36 +1319,63 @@ up();setInterval(up,60000)})();
 .dl-n{display:none;color:var(--gold2);font-size:13.5px;margin:-4px 0 10px}.osh.del .dl-n{display:block}
 .dl-f{grid-template-columns:1fr}
 </style>
+
 <script>
-(()=>{const GIFT=3,$=i=>document.getElementById(i),SVG=document.querySelector('#deal .deal-i').innerHTML;
-function up(){const c=(window.avielCart&&window.avielCart())||[],n=c.reduce((a,x)=>a+x.q,0),left=Math.max(0,GIFT-n),pc=Math.min(100,n/GIFT*100);
- const txt=n>=GIFT?'<b>פוקאצ׳ה מתנה נוספה להזמנה</b>':n===0?'3 פיצות ומעלה = פוקאצ׳ה מתנה':'עוד '+(left===1?'פיצה אחת':left+' פיצות')+' ופוקאצ׳ה מתנה';
- ['dprog','adpprog'].forEach(id=>{const e=$(id);if(!e)return;e.hidden=!n;e.classList.toggle('got',n>=GIFT);e.innerHTML='<span class="dp-i">'+SVG+'</span><span class="dp-t">'+txt+'</span><span class="dp-b"><i style="width:'+pc+'%"></i></span>'});
- const b=$('dealb');if(b)b.style.width=pc+'%';const dp=$('dealp');if(dp)dp.textContent=n>=GIFT?'יש! הפוקאצ׳ה מתנה כבר בהזמנה שלכם.':n?'יש לכם '+n+' בהזמנה. עוד '+(left===1?'פיצה אחת':left+' פיצות')+' והפוקאצ׳ה עליי.':'מוסיפים 3 פיצות להזמנה, והפוקאצ׳ה עליי.';
- $('deal').classList.toggle('got',n>=GIFT);
- const L=$('oshl');if(L){let g=L.querySelector('.gift');if(n>=GIFT){if(!g){g=document.createElement('li');g.className='gift';g.innerHTML='<div><b>פוקאצ׳ה</b><small>מתנה · מבצע 3 פיצות ומעלה</small></div><span class="gift-p">₪0</span>'}L.appendChild(g)}else if(g)g.remove()}}
-document.addEventListener('cartchange',()=>setTimeout(up,0));document.addEventListener('paychange',()=>setTimeout(up,0));up();
+(()=>{const GOAL=3,$=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const GIFT='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9c-1.5-3-5-4-5-1.5S10 9 12 9zm0 0c1.5-3 5-4 5-1.5S14 9 12 9z"/></svg>';
+const LOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const PZ='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="9.5" cy="10" r="1.2"/><circle cx="14.5" cy="9.5" r="1.2"/><circle cx="12.5" cy="14.5" r="1.2"/></svg>';
+const cart=()=>(window.avielCart&&window.avielCart())||[],cnt=()=>cart().reduce((a,x)=>a+x.q,0);
+const imgOf=n=>{const m=(window.MENU||[]).find(x=>x.he===n);return m?'img/p/'+m.img+'-s.webp':''};
+function units(){const u=[];cart().forEach(c=>{for(let k=0;k<c.q;k++)u.push(c.n)});return u}
+function msg(n){const l=GOAL-n;return n>=GOAL?'<b>פתחתם פוקאצ׳ה מתנה!</b> היא כבר בהזמנה.':n===0?'מזמינים 3 פיצות, <b>והפוקאצ׳ה עליי.</b>':l===1?'<b>עוד פיצה אחת</b> והפוקאצ׳ה מתנה.':'<b>עוד '+l+' פיצות</b> והפוקאצ׳ה מתנה.'}
+function tray(big){const u=units(),n=u.length,got=n>=GOAL;let h='<div class="tray'+(big?' big':'')+(got?' got':'')+'"><div class="tr-s">';
+ for(let k=0;k<GOAL;k++){const nm=u[k];h+='<span class="tr-c'+(nm?' on':'')+'">'+(nm?(imgOf(nm)?'<img src="'+imgOf(nm)+'" alt="">':PZ):'<em>'+(k+1)+'</em>')+'</span>'}
+ h+='<span class="tr-eq">=</span><span class="tr-g">'+(got?GIFT:LOCK)+'<small>'+(got?'מתנה':'פוקאצ׳ה')+'</small></span></div><p class="tr-t">'+msg(n)+'</p></div>';return h}
+function nudge(){const N=$('nudge'),n=cnt();if(!N)return;const show=n===GOAL-1;N.hidden=!show;if(!show){N.innerHTML='';return}
+ const M=(window.MENU||[]).slice().sort((a,b)=>a.pr-b.pr).slice(0,3);
+ N.innerHTML='<div class="ng-h"><span class="ng-i">'+GIFT+'</span><div><b>רגע, כמעט שם!</b><span>עוד פיצה אחת והפוקאצ׳ה עליי. הוספה בלחיצה:</span></div></div><div class="ng-l">'+M.map(m=>'<button type="button" data-n="'+esc(m.he)+'" data-p="'+m.pr+'"><img src="img/p/'+m.img+'-s.webp" alt=""><span>'+esc(m.he.replace('פיצה ',''))+'</span><b>+₪'+m.pr+'</b></button>').join('')+'</div>';
+ N.querySelectorAll('button').forEach(b=>b.onclick=()=>{window.avielAddQuiet=true;window.avielAdd(b.dataset.n,+b.dataset.p);window.avielAddQuiet=false})}
+function giftLine(){const L=$('oshl');if(!L)return;let g=L.querySelector('.gift');const n=cnt();if(!n){g&&g.remove();return}
+ if(!g){g=document.createElement('li');g.className='gift'}g.classList.toggle('lock',n<GOAL);
+ g.innerHTML='<div><b>פוקאצ׳ה'+(n>=GOAL?' · מתנה':'')+'</b><small>'+(n>=GOAL?'מבצע יום הפיצה: 3 פיצות ומעלה':'נפתחת בעוד '+(GOAL-n===1?'פיצה אחת':(GOAL-n)+' פיצות'))+'</small></div><span class="gift-p">'+(n>=GOAL?'₪0':LOCK)+'</span>';L.appendChild(g)}
+let prev=cnt();
+function up(){const n=cnt();const D=$('deal');if(D)D.innerHTML='<div class="dl-top"><small>רק ביום הפיצה</small><b>פוקאצ׳ה מתנה ל־3 פיצות ומעלה</b></div>'+tray(true);
+ ['shtray','adptray'].forEach(id=>{const e=$(id);if(e)e.innerHTML=n?tray(false):''});giftLine();nudge();
+ if(n>=GOAL&&prev<GOAL&&prev>0){document.querySelectorAll('.tray').forEach(t=>t.classList.add('pop'));window.avielToast&&window.avielToast('פתחתם פוקאצ׳ה מתנה! 🎉')}
+ if(n<GOAL&&prev>=GOAL&&n>0){window.avielToast&&window.avielToast('שימו לב: הפוקאצ׳ה המתנה יצאה מההזמנה')}
+ prev=n}
+document.addEventListener('cartchange',()=>setTimeout(up,0));document.addEventListener('paychange',()=>setTimeout(()=>{giftLine();nudge();const e=$('shtray');if(e&&!e.innerHTML&&cnt())e.innerHTML=tray(false)},0));up();
 })();
 </script>
 <style id="deal-css">
-.deal{position:relative;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin:26px auto 0;max-width:720px;padding:18px 22px 22px;border-radius:20px;border:1px solid rgba(201,164,106,.5);background:linear-gradient(120deg,rgba(201,164,106,.16),rgba(201,164,106,.04) 60%);overflow:hidden}
-.deal-i{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,var(--gold2),var(--gold))}.deal-i .pi{width:28px;height:28px;color:#1a1206;stroke-width:1.8}
-.deal small{display:block;font-size:12.5px;letter-spacing:.06em;color:var(--gold2);font-weight:600}
-.deal b{display:block;font-size:clamp(18px,2.4vw,22px);font-weight:800;color:var(--cream);margin:2px 0}
-.deal span{color:var(--muted);font-size:14.5px}
-.deal-bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.06)}.deal-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .5s cubic-bezier(.2,.8,.2,1);margin-inline-start:auto}
-.deal.got{border-color:var(--gold2);box-shadow:0 0 0 1px var(--gold2) inset,0 12px 40px -12px rgba(201,164,106,.5)}
-.dprog{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"i t" "b b";align-items:center;gap:6px 10px;margin-top:12px;padding:10px 12px;border-radius:14px;background:rgba(201,164,106,.08);border:1px solid rgba(201,164,106,.3);font-size:14.5px;color:var(--cream)}
-.dprog[hidden]{display:none}
-.dp-i{grid-area:i;display:grid;place-items:center}.dp-i .pi{width:22px;height:22px}
-.dp-t{grid-area:t}.dp-t b{color:var(--gold2)}
-.dp-b{grid-area:b;height:5px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;display:flex;justify-content:flex-start}.dp-b i{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .5s cubic-bezier(.2,.8,.2,1)}
-.dprog.got{border-color:var(--gold2);background:rgba(201,164,106,.16)}
-.adp .dprog{margin-top:12px}
-.osh-l li.gift{border:1px dashed var(--gold2);background:rgba(201,164,106,.08)}
-.osh-l li.gift small{color:var(--gold2)}.gift-p{color:var(--gold2);font-weight:800}
-.osh.s2 .dprog{display:none}
-@media (max-width:560px){.deal{grid-template-columns:44px 1fr;gap:12px;padding:14px 14px 18px}.deal-i{width:44px;height:44px}.deal-i .pi{width:23px;height:23px}}
+.deal{margin:26px auto 0;max-width:640px;padding:20px 22px 18px;border-radius:22px;border:1px solid rgba(201,164,106,.5);background:radial-gradient(120% 140% at 100% 0%,rgba(201,164,106,.2),rgba(201,164,106,.03) 60%);text-align:center}
+.dl-top small{display:inline-block;font-size:12px;letter-spacing:.08em;color:#1a1206;background:var(--gold2);border-radius:999px;padding:3px 10px;font-weight:700}
+.dl-top b{display:block;margin-top:8px;font-size:clamp(19px,2.6vw,24px);font-weight:800;color:var(--cream)}
+.tray{margin-top:12px}.tray-w:empty{display:none}.tray-w .tray{margin-top:0;padding:12px;border-radius:16px;background:rgba(201,164,106,.07);border:1px solid rgba(201,164,106,.3)}.osh .tray-w{margin-top:12px}.osh.s2 .tray-w{display:none}.adp .tray-w{margin-top:12px}
+.tr-s{display:flex;align-items:center;justify-content:center;gap:8px}
+.tr-c{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1.5px dashed rgba(201,164,106,.5);color:rgba(201,164,106,.7);overflow:hidden;flex:none;transition:transform .3s}
+.tr-c em{font-style:normal;font-weight:700;font-size:14px}
+.tr-c.on{border:1.5px solid var(--gold2);background:#1a1206}.tr-c img{width:100%;height:100%;object-fit:cover}.tr-c svg{width:24px;height:24px;fill:none;stroke:var(--gold2);stroke-width:1.6}
+.tr-eq{color:var(--gold2);font-weight:800;font-size:18px;margin:0 2px}
+.tr-g{width:58px;height:58px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:rgba(0,0,0,.3);border:1.5px solid rgba(201,164,106,.4);color:var(--muted);flex:none;transition:all .35s}
+.tr-g svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.tr-g small{font-size:10.5px;font-weight:700}
+.tray.got .tr-g{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:var(--gold2);color:#1a1206;box-shadow:0 0 24px rgba(232,197,138,.55)}
+.tray.pop .tr-g{animation:trPop .7s cubic-bezier(.2,1.6,.4,1)}@keyframes trPop{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+.tr-t{margin-top:10px;font-size:14.5px;color:var(--muted)}.tr-t b{color:var(--cream)}.tray.got .tr-t b{color:var(--gold2)}
+.tray.big .tr-c{width:54px;height:54px}.tray.big .tr-g{width:68px;height:68px}.tray.big .tr-t{font-size:15.5px}
+.osh-l li.gift{border:1px dashed var(--gold2);background:rgba(201,164,106,.1)}.osh-l li.gift small{color:var(--gold2)}
+.osh-l li.gift.lock{opacity:.6;border-color:rgba(201,164,106,.35);background:rgba(0,0,0,.15)}.osh-l li.gift.lock small{color:var(--muted)}
+.gift-p{color:var(--gold2);font-weight:800}.gift-p svg{width:20px;height:20px;fill:none;stroke:var(--muted);stroke-width:1.7}
+.nudge{margin:4px 0 14px;padding:14px;border-radius:16px;border:1px solid var(--gold2);background:linear-gradient(180deg,rgba(201,164,106,.16),rgba(201,164,106,.05))}
+.nudge[hidden]{display:none}.osh:not(.s2) .nudge{display:none}
+.ng-h{display:flex;gap:10px;align-items:center;text-align:start}.ng-h b{display:block;color:var(--gold2);font-size:16px}.ng-h span{color:var(--cream);font-size:14px}
+.ng-i{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--gold)}.ng-i svg{width:22px;height:22px;fill:none;stroke:#1a1206;stroke-width:1.8}
+.ng-l{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.ng-l button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--cream);font:inherit;cursor:pointer}
+.ng-l img{width:48px;height:48px;border-radius:50%}.ng-l span{font-size:12.5px;line-height:1.2;text-align:center}.ng-l b{font-size:13px;color:var(--gold2)}
+@media (max-width:380px){.tr-c{width:38px;height:38px}.tr-g{width:50px;height:50px}}
+.toast{z-index:300}
 </style>
 </body>
 </html>
