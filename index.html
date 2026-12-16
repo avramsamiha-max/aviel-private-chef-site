@@ -800,10 +800,10 @@ function msg(){const fd=new FormData(frm),cart=(window.avielCart&&window.avielCa
  const det=[],n=(fd.get('name')||'').trim(),w=(fd.get('when')||'').trim(),l=(fd.get('loc')||'').trim(),o=(fd.get('notes')||'').trim();
  if(n)det.push('שם: '+n);if(w)det.push('מתי: '+w);if(l)det.push('עיר / אזור: '+l);if(o)det.push('הערות: '+o);
  if(det.length)parts.push(det.join('\n'));
- if(window.avielPaid&&cart.length)parts.push('💳 שילמתי בביט ₪'+(window.avielTotal?window.avielTotal():0)+' למספר 053-587-4994');
+ if(window.avielPaid&&cart.length){const tt=window.avielTotal?window.avielTotal():0;parts.push(window.avielPay==='cash'?'💵 תשלום במזומן במסירה: ₪'+tt:'💳 שילמתי בביט ₪'+tt)}
  return parts.join('\n\n')}
 function upd(){document.getElementById('wa').href='https://wa.me/972535874994?text='+encodeURIComponent(msg());mail.href='mailto:Aviel.Private.Chef@gmail.com?subject='+encodeURIComponent('הזמנת פיצות מהאתר')+'&body='+encodeURIComponent(msg())}
-frm.addEventListener('input',upd);document.addEventListener('cartchange',upd);document.addEventListener('paychange',()=>{upd();const w=document.getElementById('wa');w.firstChild.textContent=window.avielPaid?'שילמתי · שליחת ההזמנה ':'שליחת ההזמנה ב־WhatsApp '});frm.addEventListener('change',upd);upd();
+frm.addEventListener('input',upd);document.addEventListener('cartchange',upd);document.addEventListener('paychange',()=>{upd();const w=document.getElementById('wa');w.firstChild.textContent=window.avielPaid?(window.avielPay==='cash'?'שליחת ההזמנה · מזומן ':'שילמתי בביט · שליחת ההזמנה '):'שליחת ההזמנה ב־WhatsApp '});frm.addEventListener('change',upd);upd();
 frm.addEventListener('submit',e=>{e.preventDefault();document.getElementById('wa').click()});
 })();
 
@@ -958,12 +958,17 @@ if(!RM&&matchMedia('(pointer:fine)').matches){document.querySelectorAll('.btn-p,
    <div class="osh-e" id="oshe"><p>עוד לא בחרתם פיצות.</p><div><button type="button" data-go="#menu">לתפריט</button><button type="button" data-go="#ordina">לבניית פיצה</button></div></div>
    <div class="osh-tot" id="osht"><span>סה״כ</span><b></b></div>
    <div class="bit" id="bit">
-    <div class="bit-h"><span class="bit-logo" aria-hidden="true">₪</span><div><b>תשלום בביט</b><small>מעבירים את הסכום ואז שולחים את ההזמנה</small></div></div>
-    <ol class="bit-s">
-     <li><span>הסכום לתשלום</span><b id="bitamt">₪0</b><button type="button" data-copy="amt">העתקה</button></li>
-     <li><span>מספר ביט</span><b dir="ltr">053-587-4994</b><button type="button" data-copy="ph">העתקה</button></li>
-    </ol>
-    <p class="bit-n">פתחו את אפליקציית ביט, העבירו את הסכום למספר הזה, ואז מלאו שם ולחצו על הכפתור למטה.</p>
+    <b class="pay-t">איך תשלמו?</b>
+    <div class="pay-o" role="radiogroup" aria-label="אמצעי תשלום"><button type="button" role="radio" data-pay="bit" aria-checked="true"><span class="bit-logo" aria-hidden="true">₪</span>ביט</button><button type="button" role="radio" data-pay="cash" aria-checked="false"><span class="bit-logo" aria-hidden="true">💵</span>מזומן</button></div>
+    <div class="pay-bit">
+     <a class="btn btn-p bitgo" id="bitgo" href="#" target="_blank" rel="noopener" hidden>תשלום <span class="pamt">₪0</span> בביט <span class="arr" aria-hidden="true">←</span></a>
+     <ol class="bit-s" id="bitman">
+      <li><span>הסכום לתשלום</span><b class="pamt">₪0</b><button type="button" data-copy="amt">העתקה</button></li>
+      <li><span>מספר ביט</span><b dir="ltr">053-587-4994</b><button type="button" data-copy="ph">העתקה</button></li>
+     </ol>
+     <p class="bit-n" id="bitn">אחרי התשלום כתבו שם ולחצו "שילמתי" למטה, וההזמנה תישלח אליי.</p>
+    </div>
+    <div class="pay-cash" hidden><p>משלמים <b class="pamt">₪0</b> במזומן כשמקבלים את הפיצות. כתבו שם ולחצו למטה כדי לשלוח את ההזמנה.</p></div>
    </div>
    <div id="oshf"></div>
   </div>
@@ -979,12 +984,17 @@ function draw(){const c=(window.avielCart&&window.avielCart())||[];L.innerHTML='
   li.querySelector('b').textContent=it.n;li.querySelector('small').textContent=(it.d?it.d+' · ':'')+ils(it.p*it.q);li.querySelector('output').textContent=it.q;
   const [m,p]=li.querySelectorAll('button');m.setAttribute('aria-label','הפחתת '+it.n);p.setAttribute('aria-label','הוספת '+it.n);m.onclick=()=>window.avielQty(i,-1);p.onclick=()=>window.avielQty(i,1);L.appendChild(li)});
  E.hidden=!!c.length;L.hidden=!c.length;TT.hidden=!c.length;const tot=window.avielTotal?window.avielTotal():0;TT.querySelector('b').textContent=ils(tot);
- const bt=document.getElementById('bit');bt.hidden=!c.length;document.getElementById('bitamt').textContent=ils(tot);sh.classList.toggle('paid',!!c.length);window.avielPaid=open&&!!c.length;document.dispatchEvent(new Event('paychange'))}
+ const bt=document.getElementById('bit');bt.hidden=!c.length;sh.querySelectorAll('.pamt').forEach(x=>x.textContent=ils(tot));sh.classList.toggle('paid',!!c.length);window.avielPaid=open&&!!c.length;document.dispatchEvent(new Event('paychange'))}
 function show(){if(open)return;open=true;last=document.activeElement;draw();F.appendChild(frm);sh.hidden=false;document.documentElement.classList.add('osh-on');
  requestAnimationFrame(()=>sh.classList.add('on'));history.pushState({osh:1},'');setTimeout(()=>sh.querySelector('.osh-x').focus({preventScroll:true}),60)}
 function hide(fromPop){if(!open)return;open=false;window.avielPaid=false;document.dispatchEvent(new Event('paychange'));sh.classList.remove('on');document.documentElement.classList.remove('osh-on');
  setTimeout(()=>{sh.hidden=true;home.parentNode.insertBefore(frm,home.nextSibling)},280);if(!fromPop&&history.state&&history.state.osh)history.back();last&&last.focus&&last.focus({preventScroll:true})}
 window.avielOrder=show;
+const BIT_LINK='';window.avielPay='bit';
+const bg=document.getElementById('bitgo');if(BIT_LINK){bg.href=BIT_LINK;bg.hidden=false;document.getElementById('bitman').hidden=true}
+bg.addEventListener('click',()=>{try{navigator.clipboard.writeText(String(window.avielTotal?window.avielTotal():0))}catch(_){}});
+sh.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>{window.avielPay=b.dataset.pay;sh.querySelectorAll('[data-pay]').forEach(x=>x.setAttribute('aria-checked',String(x===b)));
+ sh.querySelector('.pay-bit').hidden=b.dataset.pay!=='bit';sh.querySelector('.pay-cash').hidden=b.dataset.pay!=='cash';document.dispatchEvent(new Event('paychange'))});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#contatto"]');if(a&&!sh.contains(a)){e.preventDefault();show();return}
  if(e.target.closest('[data-close]')){hide();return}
  const g=e.target.closest('[data-go]');if(g&&sh.contains(g)){const t=g.dataset.go;hide();setTimeout(()=>document.querySelector(t).scrollIntoView({behavior:'smooth'}),300)}},true);
@@ -1025,6 +1035,13 @@ html.osh-on{overflow:hidden}
 .osh form.f .alt{margin-top:10px}
 .bit{margin-top:14px;padding:14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(201,164,106,.28)}
 .bit-h{display:flex;align-items:center;gap:12px}
+.pay-t{display:block;font-size:17px;margin-bottom:10px}
+.pay-o{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.pay-o button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.22);color:var(--cream);font:inherit;font-size:17px;font-weight:700;cursor:pointer;transition:all .15s}
+.pay-o button .bit-logo{width:32px;height:32px;font-size:16px;border-radius:9px}
+.pay-o button[aria-checked=true]{border-color:var(--gold);background:rgba(201,164,106,.16);box-shadow:0 0 0 2px var(--gold) inset}
+.bitgo{width:100%;min-height:54px;font-size:17px}
+.pay-cash p{color:var(--cream);font-size:15px;line-height:1.55;padding:4px 2px}.pay-cash b{color:var(--gold2)}
 .bit-logo{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--gold);color:#1a1206;font-weight:900;font-size:22px}
 .bit-h b{display:block;font-size:17px}.bit-h small{display:block;color:var(--muted);font-size:13px}
 .bit-s{list-style:none;display:grid;gap:8px;margin-top:12px}
