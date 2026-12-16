@@ -594,7 +594,7 @@ nav.top a[aria-current]{color:var(--gold2)}
     <div class="ctot" id="ctot" hidden><span>סה״כ</span><b id="ctotv"></b></div>
     <a class="btn btn-p" id="tocon" href="#contatto">להשלמת ההזמנה <span class="arr" aria-hidden="true">←</span></a>
     <button type="button" class="clr" id="clrcart" hidden>ניקוי ההזמנה</button>
-    <p class="note">בלי תשלום באתר. ההזמנה נשלחת ישר אליי ב־WhatsApp, ואני חוזר אליכם לאישור.</p>
+    <p class="note">משלמים בביט ושולחים את ההזמנה ב־WhatsApp, ואני חוזר אליכם לאישור.</p>
    </aside>
   </div>
  </div>
@@ -691,7 +691,7 @@ nav.top a[aria-current]{color:var(--gold2)}
    <details><summary>הפיצות כשרות?</summary><p>אין תעודת כשרות. כל המוצרים כשרים, ורובם גם כשרים למהדרין. הכלים טבולים במקווה, ואני אדם שומר תורה ומצוות.</p></details>
    <details><summary>יש פיצות צמחוניות?</summary><p>כל הפיצות בתפריט צמחוניות. יש לכם העדפה מסוימת? כתבו לי ואתאים.</p></details>
    <details><summary>מה לגבי אלרגיות?</summary><p>ספרו לי מראש על אלרגיות או רגישויות ואתאים את מה שאפשר. המטבח עובד עם קמח, גלוטן, חלב ואגוזים, ולכן אין אפשרות להבטיח סביבה נטולת אלרגנים.</p></details>
-   <details><summary>משלמים באתר?</summary><p>לא. באתר בוחרים ושולחים הזמנה, ואת התשלום ושאר הפרטים מתאמים יחד ב־WhatsApp.</p></details>
+   <details><summary>איך משלמים?</summary><p>בביט. במסך ההזמנה מופיע הסכום לתשלום. מעבירים אותו בביט למספר 053-587-4994, לוחצים "שילמתי" וההזמנה נשלחת אליי ב־WhatsApp. אני רואה את התשלום וחוזר אליכם לאישור.</p></details>
    
   </div>
  </div>
@@ -800,9 +800,10 @@ function msg(){const fd=new FormData(frm),cart=(window.avielCart&&window.avielCa
  const det=[],n=(fd.get('name')||'').trim(),w=(fd.get('when')||'').trim(),l=(fd.get('loc')||'').trim(),o=(fd.get('notes')||'').trim();
  if(n)det.push('שם: '+n);if(w)det.push('מתי: '+w);if(l)det.push('עיר / אזור: '+l);if(o)det.push('הערות: '+o);
  if(det.length)parts.push(det.join('\n'));
+ if(window.avielPaid&&cart.length)parts.push('💳 שילמתי בביט ₪'+(window.avielTotal?window.avielTotal():0)+' למספר 053-587-4994');
  return parts.join('\n\n')}
 function upd(){document.getElementById('wa').href='https://wa.me/972535874994?text='+encodeURIComponent(msg());mail.href='mailto:Aviel.Private.Chef@gmail.com?subject='+encodeURIComponent('הזמנת פיצות מהאתר')+'&body='+encodeURIComponent(msg())}
-frm.addEventListener('input',upd);document.addEventListener('cartchange',upd);frm.addEventListener('change',upd);upd();
+frm.addEventListener('input',upd);document.addEventListener('cartchange',upd);document.addEventListener('paychange',()=>{upd();const w=document.getElementById('wa');w.firstChild.textContent=window.avielPaid?'שילמתי · שליחת ההזמנה ':'שליחת ההזמנה ב־WhatsApp '});frm.addEventListener('change',upd);upd();
 frm.addEventListener('submit',e=>{e.preventDefault();document.getElementById('wa').click()});
 })();
 
@@ -956,6 +957,14 @@ if(!RM&&matchMedia('(pointer:fine)').matches){document.querySelectorAll('.btn-p,
    <ul class="osh-l" id="oshl"></ul>
    <div class="osh-e" id="oshe"><p>עוד לא בחרתם פיצות.</p><div><button type="button" data-go="#menu">לתפריט</button><button type="button" data-go="#ordina">לבניית פיצה</button></div></div>
    <div class="osh-tot" id="osht"><span>סה״כ</span><b></b></div>
+   <div class="bit" id="bit">
+    <div class="bit-h"><span class="bit-logo" aria-hidden="true">₪</span><div><b>תשלום בביט</b><small>מעבירים את הסכום ואז שולחים את ההזמנה</small></div></div>
+    <ol class="bit-s">
+     <li><span>הסכום לתשלום</span><b id="bitamt">₪0</b><button type="button" data-copy="amt">העתקה</button></li>
+     <li><span>מספר ביט</span><b dir="ltr">053-587-4994</b><button type="button" data-copy="ph">העתקה</button></li>
+    </ol>
+    <p class="bit-n">פתחו את אפליקציית ביט, העבירו את הסכום למספר הזה, ואז מלאו שם ולחצו על הכפתור למטה.</p>
+   </div>
    <div id="oshf"></div>
   </div>
  </div>
@@ -969,10 +978,11 @@ function draw(){const c=(window.avielCart&&window.avielCart())||[];L.innerHTML='
  c.forEach((it,i)=>{const li=document.createElement('li');li.innerHTML='<div><b></b><small></small></div><div class="qty"><button type="button">−</button><output></output><button type="button">+</button></div>';
   li.querySelector('b').textContent=it.n;li.querySelector('small').textContent=(it.d?it.d+' · ':'')+ils(it.p*it.q);li.querySelector('output').textContent=it.q;
   const [m,p]=li.querySelectorAll('button');m.setAttribute('aria-label','הפחתת '+it.n);p.setAttribute('aria-label','הוספת '+it.n);m.onclick=()=>window.avielQty(i,-1);p.onclick=()=>window.avielQty(i,1);L.appendChild(li)});
- E.hidden=!!c.length;L.hidden=!c.length;TT.hidden=!c.length;TT.querySelector('b').textContent=ils(window.avielTotal?window.avielTotal():0)}
+ E.hidden=!!c.length;L.hidden=!c.length;TT.hidden=!c.length;const tot=window.avielTotal?window.avielTotal():0;TT.querySelector('b').textContent=ils(tot);
+ const bt=document.getElementById('bit');bt.hidden=!c.length;document.getElementById('bitamt').textContent=ils(tot);sh.classList.toggle('paid',!!c.length);window.avielPaid=open&&!!c.length;document.dispatchEvent(new Event('paychange'))}
 function show(){if(open)return;open=true;last=document.activeElement;draw();F.appendChild(frm);sh.hidden=false;document.documentElement.classList.add('osh-on');
  requestAnimationFrame(()=>sh.classList.add('on'));history.pushState({osh:1},'');setTimeout(()=>sh.querySelector('.osh-x').focus({preventScroll:true}),60)}
-function hide(fromPop){if(!open)return;open=false;sh.classList.remove('on');document.documentElement.classList.remove('osh-on');
+function hide(fromPop){if(!open)return;open=false;window.avielPaid=false;document.dispatchEvent(new Event('paychange'));sh.classList.remove('on');document.documentElement.classList.remove('osh-on');
  setTimeout(()=>{sh.hidden=true;home.parentNode.insertBefore(frm,home.nextSibling)},280);if(!fromPop&&history.state&&history.state.osh)history.back();last&&last.focus&&last.focus({preventScroll:true})}
 window.avielOrder=show;
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#contatto"]');if(a&&!sh.contains(a)){e.preventDefault();show();return}
@@ -981,6 +991,11 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href="#contatt
 addEventListener('popstate',()=>{if(open)hide(true)});
 addEventListener('keydown',e=>{if(open&&e.key==='Escape')hide()});
 document.addEventListener('cartchange',()=>{if(open)draw()});
+sh.addEventListener('click',e=>{const w=e.target.closest('#wa');if(!w)return;const n=frm.querySelector('input[name=name]');if(!n.value.trim()){e.preventDefault();n.closest('label').classList.add('need');n.focus();n.scrollIntoView({block:'center',behavior:'smooth'})}});
+frm.addEventListener('input',e=>{if(e.target.name==='name')e.target.closest('label').classList.remove('need')});
+sh.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const v=b.dataset.copy==='ph'?'0535874994':String(window.avielTotal?window.avielTotal():0);
+ try{await navigator.clipboard.writeText(v)}catch(_){const t=document.createElement('textarea');t.value=v;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(__){}t.remove()}
+ const o=b.textContent;b.textContent='הועתק ✓';b.classList.add('ok');setTimeout(()=>{b.textContent=o;b.classList.remove('ok')},1600)});
 if(location.hash==='#order')show();
 })();
 </script>
@@ -1008,6 +1023,18 @@ html.osh-on{overflow:hidden}
 .osh .fg label:first-child{color:var(--cream);font-weight:600}
 .osh form.f #wa{position:sticky;bottom:0;margin-top:16px;min-height:56px;font-size:17px;box-shadow:0 -10px 24px 6px #0a1b13}
 .osh form.f .alt{margin-top:10px}
+.bit{margin-top:14px;padding:14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(201,164,106,.28)}
+.bit-h{display:flex;align-items:center;gap:12px}
+.bit-logo{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--gold);color:#1a1206;font-weight:900;font-size:22px}
+.bit-h b{display:block;font-size:17px}.bit-h small{display:block;color:var(--muted);font-size:13px}
+.bit-s{list-style:none;display:grid;gap:8px;margin-top:12px}
+.bit-s li{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.25)}
+.bit-s span{color:var(--muted);font-size:14px}.bit-s b{font-size:19px;color:var(--cream)}
+.bit-s button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold2);font-weight:600;font-size:13px;cursor:pointer}
+.bit-s button.ok{background:var(--gold);color:#1a1206}
+.bit-n{color:var(--muted);font-size:13px;line-height:1.5;margin-top:10px}
+.osh.paid form.f .alt{display:none}
+.osh label.need input{border-color:#e0705f}.osh label.need::after{content:'צריך לכתוב שם כדי לשלוח';color:#f0a090;font-size:13px}
 </style>
 </body>
 </html>
