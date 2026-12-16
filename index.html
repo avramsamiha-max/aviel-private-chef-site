@@ -535,25 +535,7 @@ html:not(.hero-in) .hero h1,html:not(.hero-in) .hero p,html:not(.hero-in) .hero 
 @keyframes ember{0%{opacity:0;transform:translate(0,0) scale(.6)}10%{opacity:.9}70%{opacity:.6}100%{opacity:0;transform:translate(var(--dx,20px),-110%) scale(.2)}}
 @media (prefers-reduced-motion:reduce){.hpz .emb{display:none}}
 </style>
-<div class="intro" id="intro" aria-hidden="true">
- <div class="in-glow"></div><div class="in-ring"></div>
- <img class="in-pz" src="img/p/margherita-s.webp" alt="" width="480" height="480">
- <div class="in-sp"></div>
-</div>
-<script>
-(()=>{const I=document.getElementById('intro'),R=document.documentElement;
- const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;let seen=false;try{seen=sessionStorage.getItem('aviel-intro')==='1'}catch(_){}
- if(RM||seen||location.hash){I.remove();R.classList.add('hero-in');return}
- R.classList.add('intro-on');try{sessionStorage.setItem('aviel-intro','1')}catch(_){}
- const sp=I.querySelector('.in-sp');for(let k=0;k<22;k++){const e=document.createElement('i');const a=Math.random()*Math.PI*2,d=120+Math.random()*220;e.style.setProperty('--x',Math.cos(a)*d+'px');e.style.setProperty('--y',Math.sin(a)*d-60+'px');e.style.setProperty('--s',(2+Math.random()*4)+'px');e.style.animationDelay=(.12+Math.random()*.08)+'s';sp.appendChild(e)}
- let done=false;const pz=I.querySelector('.in-pz');
- function end(){if(done)return;done=true;const tgt=document.querySelector('.hpz img');scrollTo(0,0);
-  if(tgt){const a=pz.getBoundingClientRect(),b=tgt.getBoundingClientRect();if(b.width){const sc=b.width/a.width,dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2);pz.style.transition='transform .38s cubic-bezier(.6,0,.2,1)';pz.style.animation='none';pz.style.transform='translate('+dx+'px,'+dy+'px) scale('+sc+') rotate(0deg)'}}
-  I.classList.add('out');R.classList.add('hero-in');
-  setTimeout(()=>{R.classList.remove('intro-on');I.classList.add('gone')},380);setTimeout(()=>I.remove(),650)}
- I.addEventListener('click',end);addEventListener('keydown',end,{once:true});setTimeout(end,480);
-})();
-</script>
+<script>document.documentElement.classList.add('hero-in')</script>
 
 <a class="skip" href="#main">דלגו לתוכן</a>
 
