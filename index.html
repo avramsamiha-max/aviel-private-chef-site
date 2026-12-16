@@ -953,7 +953,7 @@ if(!RM&&matchMedia('(pointer:fine)').matches){document.querySelectorAll('.btn-p,
 <div class="osh" id="osh" role="dialog" aria-modal="true" aria-labelledby="osh-t" hidden>
  <div class="osh-bg" data-close></div>
  <div class="osh-p">
-  <div class="osh-h"><h2 id="osh-t">ההזמנה שלכם</h2><button type="button" class="osh-x" data-close aria-label="סגירה">✕</button></div>
+  <div class="osh-h"><button type="button" class="osh-bk" id="oshbk" hidden aria-label="חזרה לעגלה"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="osh-hh"><small class="osh-st" id="oshst">שלב 1 מתוך 2</small><h2 id="osh-t">ההזמנה שלכם</h2></div><button type="button" class="osh-x" data-close aria-label="סגירה">✕</button></div>
   <div class="osh-b">
    <ul class="osh-l" id="oshl"></ul>
    <div class="osh-e" id="oshe"><p>עוד לא בחרתם פיצות.</p><div><button type="button" data-go="#menu">לתפריט</button><button type="button" data-go="#ordina">לבניית פיצה</button></div></div>
@@ -965,7 +965,8 @@ if(!RM&&matchMedia('(pointer:fine)').matches){document.querySelectorAll('.btn-p,
     <div class="pay-o tm" role="radiogroup" aria-label="מתי"><button type="button" role="radio" data-tm="now" aria-checked="true">הכי מהר שאפשר</button><button type="button" role="radio" data-tm="later" aria-checked="false">הזמנה עתידית</button></div>
     <div class="dl-f" id="dlf" hidden><select id="dlday" aria-label="בחרו יום"></select><input id="dltime" type="time" aria-label="שעה" value="19:00"></div>
    </div>
-   <div class="osh-tot" id="osht"><span>סה״כ</span><b></b></div>
+   <div class="osh-tot" id="osht"><span>סה״כ <button type="button" class="osh-ed" id="oshed">עריכת ההזמנה</button></span><b></b></div>
+   <div class="osh-nx" id="oshnx"><button type="button" class="btn btn-p" id="oshgo">להמשך: פרטים ותשלום · <span class="pamt">₪0</span> <span class="arr" aria-hidden="true">←</span></button></div>
    <div class="bit" id="bit">
     <b class="pay-t">איך תשלמו?</b>
     <div class="pay-o" role="radiogroup" aria-label="אמצעי תשלום"><button type="button" role="radio" data-pay="bit" aria-checked="true"><span class="bit-logo" aria-hidden="true">₪</span>ביט</button><button type="button" role="radio" data-pay="cash" aria-checked="false"><span class="bit-logo cash" aria-hidden="true"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.5" width="18" height="11" rx="2"/><circle cx="12" cy="12" r="2.6"/></svg></span>מזומן</button></div>
@@ -993,11 +994,15 @@ function draw(){const c=(window.avielCart&&window.avielCart())||[];L.innerHTML='
   li.querySelector('b').textContent=it.n;li.querySelector('small').textContent=(it.d?it.d+' · ':'')+ils(it.p*it.q);li.querySelector('output').textContent=it.q;
   const [m,p]=li.querySelectorAll('button');m.setAttribute('aria-label','הפחתת '+it.n);p.setAttribute('aria-label','הוספת '+it.n);m.onclick=()=>window.avielQty(i,-1);p.onclick=()=>window.avielQty(i,1);L.appendChild(li)});
  E.hidden=!!c.length;L.hidden=!c.length;TT.hidden=!c.length;document.getElementById('ups').hidden=!c.length;document.getElementById('dlv').hidden=!c.length;const tot=window.avielTotal?window.avielTotal():0;TT.querySelector('b').textContent=ils(tot);
- const bt=document.getElementById('bit');bt.hidden=!c.length;sh.querySelectorAll('.pamt').forEach(x=>x.textContent=ils(tot));sh.classList.toggle('paid',!!c.length);window.avielPaid=open&&!!c.length;document.dispatchEvent(new Event('paychange'))}
-function show(){if(open)return;open=true;last=document.activeElement;draw();F.appendChild(frm);frm.insertBefore(document.getElementById('bit'),document.getElementById('ctot2'));syncWhen();syncMode();sh.hidden=false;document.documentElement.classList.add('osh-on');
- requestAnimationFrame(()=>sh.classList.add('on'));history.pushState({osh:1},'');setTimeout(()=>sh.querySelector('.osh-x').focus({preventScroll:true}),60)}
+ const bt=document.getElementById('bit');bt.hidden=!c.length;sh.querySelectorAll('.pamt').forEach(x=>x.textContent=ils(tot));sh.classList.toggle('paid',!!c.length);window.avielPaid=open&&step===2&&!!c.length;document.getElementById('oshnx').hidden=!c.length;if(!c.length&&step===2)go(1);document.dispatchEvent(new Event('paychange'))}
+let step=1;const S2=document.getElementById('oshst'),TI=document.getElementById('osh-t'),BK=document.getElementById('oshbk'),DLV=document.getElementById('dlv'),BB=sh.querySelector('.osh-b');
+function go(n,push){const c=(window.avielCart&&window.avielCart())||[];if(n===2&&!c.length)n=1;step=n;sh.classList.toggle('s2',n===2);TI.textContent=n===2?'פרטים ותשלום':'ההזמנה שלכם';S2.textContent='שלב '+n+' מתוך 2';BK.hidden=n!==2;BB.scrollTop=0;
+ window.avielPaid=open&&n===2&&!!c.length;document.dispatchEvent(new Event('paychange'));if(push&&n===2)history.pushState({osh:2},'');if(n===2)setTimeout(()=>{const nm=frm.querySelector('input[name=name]');if(!nm.value&&matchMedia('(min-width:700px)').matches)nm.focus({preventScroll:true})},320)}
+window.avielStep=go;
+function show(st){if(open){go(st===2?2:1,st===2);return}open=true;last=document.activeElement;draw();F.appendChild(frm);frm.insertBefore(document.getElementById('bit'),document.getElementById('ctot2'));frm.querySelector('.fg').insertBefore(DLV,frm.querySelector('.f-loc'));syncWhen();syncMode();sh.hidden=false;document.documentElement.classList.add('osh-on');
+ requestAnimationFrame(()=>sh.classList.add('on'));history.pushState({osh:1},'');go(st===2?2:1,st===2);setTimeout(()=>sh.querySelector('.osh-x').focus({preventScroll:true}),60)}
 function hide(fromPop){if(!open)return;open=false;window.avielPaid=false;document.dispatchEvent(new Event('paychange'));sh.classList.remove('on');document.documentElement.classList.remove('osh-on');
- setTimeout(()=>{sh.hidden=true;F.parentNode.insertBefore(document.getElementById('bit'),F);home.parentNode.insertBefore(frm,home.nextSibling)},280);if(!fromPop&&history.state&&history.state.osh)history.back();last&&last.focus&&last.focus({preventScroll:true})}
+ setTimeout(()=>{sh.hidden=true;F.parentNode.insertBefore(document.getElementById('bit'),F);document.getElementById('osht').parentNode.insertBefore(DLV,document.getElementById('osht'));home.parentNode.insertBefore(frm,home.nextSibling)},280);if(!fromPop&&history.state&&history.state.osh)history.go(-history.state.osh);last&&last.focus&&last.focus({preventScroll:true})}
 window.avielOrder=show;
 window.avielMode='pick';let tm='now';
 const DN=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'],dd=document.getElementById('dlday');
@@ -1016,7 +1021,8 @@ sh.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>{window.avielPay=b.da
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#contatto"]');if(a&&!sh.contains(a)){e.preventDefault();show();return}
  if(e.target.closest('[data-close]')){hide();return}
  const g=e.target.closest('[data-go]');if(g&&sh.contains(g)){const t=g.dataset.go;hide();setTimeout(()=>document.querySelector(t).scrollIntoView({behavior:'smooth'}),300)}},true);
-addEventListener('popstate',()=>{if(open)hide(true)});
+addEventListener('popstate',e=>{if(!open)return;if(e.state&&e.state.osh===1)go(1);else hide(true)});
+document.getElementById('oshgo').onclick=()=>go(2,true);BK.onclick=()=>history.back();document.getElementById('oshed').onclick=()=>history.back();
 addEventListener('keydown',e=>{if(open&&e.key==='Escape')hide()});
 document.addEventListener('cartchange',()=>{if(open)draw()});
 sh.addEventListener('click',e=>{const w=e.target.closest('#wa');if(!w)return;const req=[frm.querySelector('input[name=name]'),frm.querySelector('input[name=phone]')];if(window.avielMode==='del')req.push(LOC);
@@ -1050,7 +1056,7 @@ html.osh-on{overflow:hidden}
 .osh form.f{background:none;border:0;padding:0;margin-top:8px;backdrop-filter:none;opacity:1!important;transform:none!important}
 .osh form.f h3,.osh form.f .sub,.osh #cartin,.osh #nocart,.osh #ctot2{display:none!important}
 .osh .fg{grid-template-columns:1fr;gap:10px;margin-top:10px}
-.osh .fg label:first-child{color:var(--cream);font-weight:600}
+.osh .fg label{color:var(--cream);font-weight:600}
 .osh form.f #wa{position:sticky;bottom:0;margin-top:16px;min-height:56px;font-size:17px;box-shadow:0 -10px 24px 6px #0a1b13}
 .osh form.f .alt{margin-top:10px}
 .bit{margin-top:14px;padding:14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(201,164,106,.28)}
@@ -1104,7 +1110,7 @@ document.addEventListener('itemadded',e=>{if(document.documentElement.classList.
 document.addEventListener('cartchange',sync);
 P.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const i=idx();if(i>=0)window.avielQty(i,+b.dataset.q)});
 P.querySelector('.adp-x').onclick=close;P.querySelector('.adp-more').onclick=close;
-P.querySelector('.adp-go').onclick=()=>{close();window.avielOrder&&window.avielOrder()};
+P.querySelector('.adp-go').onclick=()=>{close();window.avielOrder&&window.avielOrder(2)};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)close()});
 })();
 </script>
@@ -1130,6 +1136,17 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)close()});
 .adp-a .btn{min-height:50px;justify-content:center;font-size:15px;padding:0 12px;width:100%}
 .adp-more{background:transparent;border:1px solid var(--line);color:var(--cream)}
 @media(max-width:400px){.adp-a{grid-template-columns:1fr}.adp-top{grid-template-columns:56px 1fr auto}.adp-i{width:56px;height:56px}}
+
+.osh-hh{flex:1}.osh-st{display:block;font-size:12px;letter-spacing:.04em;color:var(--gold2);margin-bottom:2px}
+.osh-bk{width:40px;height:40px;flex:none;margin-left:10px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.04);display:grid;place-items:center;cursor:pointer}
+.osh:not(.s2) #oshf{display:none}
+.osh.s2 #oshl,.osh.s2 #ups,.osh.s2 #oshe,.osh.s2 #oshnx{display:none}
+.osh-ed{display:none;margin-inline-start:10px;border:0;background:none;color:var(--gold2);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.osh.s2 .osh-ed{display:inline}
+.osh.s2 .osh-tot{border-top:0;margin-top:0;padding:4px 4px 12px;border-bottom:1px dashed var(--line)}
+.osh-nx{position:sticky;bottom:0;margin-top:16px;padding-top:6px;background:linear-gradient(180deg,transparent,#0a1b13 30%)}
+.osh-nx .btn{width:100%;min-height:56px;font-size:17px}
+.osh .fg .dlv{margin-top:4px}
 </style>
 </body>
 </html>
