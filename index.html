@@ -859,13 +859,13 @@ bClr.onclick=()=>{box.classList.remove('baked','ready');sel=[];side={};syncBins(
 bBake.onclick=()=>{if(busy)return;busy=true;const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const b=BASES.find(x=>x.k===base),desc=b.n+', מוצרלה'+(sel.length?', '+sel.map(nm).join(', '):''),price=cprice();
  box.classList.add('baking');setTimeout(()=>{box.classList.add('baked');render('x')},RM?0:800);
- setTimeout(()=>{box.classList.remove('baking');box.classList.add('ready');add('פיצה בהרכבה אישית',desc,price);toast('הפיצה מוכנה ונכנסה להזמנה');
+ setTimeout(()=>{box.classList.remove('baking');box.classList.add('ready');add('פיצה בהרכבה אישית',desc,price);
   bsum.innerHTML='<b>מוכנה! 🔥</b> <span></span>';bsum.querySelector('span').textContent='ככה היא תצא מהטאבון · '+ils(price)+' · נוספה להזמנה';
   bBake.hidden=true;bClr.hidden=true;bOpen.hidden=false;bOpen.textContent='לפיצה הבאה';busy=false},RM?60:1800)};
 function next(){sel=[];side={};syncBins();base='tom';box.classList.remove('baked','ready');bases.querySelectorAll('button').forEach((y,i)=>y.setAttribute('aria-pressed',i===0));bOpen.hidden=true;bBake.hidden=false;bClr.hidden=false;render()}
 const mp=n=>{const m=(window.MENU||[]).find(x=>x.he===n);return m?m.pr:BP};
 cart.forEach(c=>{if(!c.p)c.p=c.d?BP+TP*Math.max(0,c.d.split(',').length-2):mp(c.n)});
-function add(name,desc,price){const f=cart.find(c=>c.n===name&&c.d===desc);if(f)f.q++;else cart.push({n:name,d:desc,q:1,p:price||mp(name)});save()}
+function add(name,desc,price){const f=cart.find(c=>c.n===name&&c.d===desc);if(f)f.q++;else cart.push({n:name,d:desc,q:1,p:price||mp(name)});save();document.dispatchEvent(new CustomEvent('itemadded',{detail:{n:name,d:desc}}))}
 const total=()=>cart.reduce((a,c)=>a+c.p*c.q,0);window.avielTotal=total;
 function save(){try{localStorage.setItem('aviel-order',JSON.stringify(cart))}catch(e){}drawCart()}
 $('clrcart').onclick=()=>{cart.length=0;save();toast('ההזמנה נוקתה')};
@@ -877,9 +877,9 @@ function drawCart(){const ul=$('cartl');ul.innerHTML='';cart.forEach((c,i)=>{con
  document.querySelectorAll('.sigc button').forEach(b=>{const it=cart.find(c=>c.n===b.dataset.n);b.classList.toggle('ok',!!it);b.textContent=it?'✓ בהזמנה ×'+it.q+' · עוד אחת':'הוספה להזמנה'});
  const nc=$('nocart');if(nc)nc.hidden=cart.length>0;const ci=$('cartin');if(ci){ci.hidden=!cart.length;ci.textContent=cart.length?'ההזמנה שלכם:\n'+cart.map(c=>'• '+c.n+(c.d?' ('+c.d+')':'')+' × '+c.q+' · '+ils(c.p*c.q)).join('\n'):''}
  document.dispatchEvent(new Event('cartchange'))}
-const sigs=$('sigs');(window.MENU||[]).forEach(m=>{const d=document.createElement('article');d.className='sigc';d.innerHTML='<img src="img/p/'+m.img+'-s.webp" alt="" width="480" height="480" loading="lazy"><div class="sgt"><h3></h3><span class="pr"></span></div><p></p><button type="button"></button>';d.querySelector('h3').textContent=m.he;d.querySelector('.pr').textContent=ils(m.pr);d.querySelector('p').textContent=m.d;const bt=d.querySelector('button');bt.dataset.n=m.he;const hid='sg-'+m.img;d.querySelector('h3').id=hid;bt.setAttribute('aria-describedby',hid);bt.onclick=()=>{add(m.he,'',m.pr);toast(m.he+' נוספה להזמנה')};sigs.appendChild(d)});
+const sigs=$('sigs');(window.MENU||[]).forEach(m=>{const d=document.createElement('article');d.className='sigc';d.innerHTML='<img src="img/p/'+m.img+'-s.webp" alt="" width="480" height="480" loading="lazy"><div class="sgt"><h3></h3><span class="pr"></span></div><p></p><button type="button"></button>';d.querySelector('h3').textContent=m.he;d.querySelector('.pr').textContent=ils(m.pr);d.querySelector('p').textContent=m.d;const bt=d.querySelector('button');bt.dataset.n=m.he;const hid='sg-'+m.img;d.querySelector('h3').id=hid;bt.setAttribute('aria-describedby',hid);bt.onclick=()=>add(m.he,'',m.pr);sigs.appendChild(d)});
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
-window.avielCart=()=>cart;window.avielQty=(i,d)=>{const c=cart[i];if(!c)return;c.q+=d;if(c.q<1)cart.splice(i,1);save()};window.avielAdd=(n,pr)=>{add(n,'',pr);toast(n+' נוספה להזמנה')};
+window.avielCart=()=>cart;window.avielQty=(i,d)=>{const c=cart[i];if(!c)return;c.q+=d;if(c.q<1)cart.splice(i,1);save()};window.avielAdd=(n,pr)=>add(n,'',pr);
 render();drawCart();
 })();
 </script>
@@ -957,10 +957,10 @@ if(!RM&&matchMedia('(pointer:fine)').matches){document.querySelectorAll('.btn-p,
   <div class="osh-b">
    <ul class="osh-l" id="oshl"></ul>
    <div class="osh-e" id="oshe"><p>עוד לא בחרתם פיצות.</p><div><button type="button" data-go="#menu">לתפריט</button><button type="button" data-go="#ordina">לבניית פיצה</button></div></div>
-   <div class="ups" id="ups"><span aria-hidden="true">🍕</span><b>נדירים שאתם!</b><p>רוצים להוסיף עוד פיצה להזמנה?</p><button type="button" data-go="#menu">+ כן, הוסיפו עוד פיצה</button></div>
+   <div class="ups" id="ups"><span>רוצים להוסיף עוד פיצה?</span><button type="button" data-go="#menu">+ הוספת פיצה</button></div>
    <div class="dlv" id="dlv">
     <b class="pay-t">פרטי קבלת ההזמנה</b>
-    <div class="pay-o" role="radiogroup" aria-label="איך מקבלים"><button type="button" role="radio" data-mode="pick" aria-checked="true">🛍️ איסוף עצמי</button><button type="button" role="radio" data-mode="del" aria-checked="false">🛵 משלוח</button></div>
+    <div class="pay-o" role="radiogroup" aria-label="איך מקבלים"><button type="button" role="radio" data-mode="pick" aria-checked="true"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>איסוף עצמי</button><button type="button" role="radio" data-mode="del" aria-checked="false"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="17" r="2.6"/><circle cx="18" cy="17" r="2.6"/><path d="M8.6 17h6.8M15 7h2l2.4 7.4M5 12h6l2 5M13 7l-1.5 5"/></svg>משלוח</button></div>
     <span class="dl-l">מתי?</span>
     <div class="pay-o tm" role="radiogroup" aria-label="מתי"><button type="button" role="radio" data-tm="now" aria-checked="true">הכי מהר שאפשר</button><button type="button" role="radio" data-tm="later" aria-checked="false">הזמנה עתידית</button></div>
     <div class="dl-f" id="dlf" hidden><select id="dlday" aria-label="בחרו יום"></select><input id="dltime" type="time" aria-label="שעה" value="19:00"></div>
@@ -968,7 +968,7 @@ if(!RM&&matchMedia('(pointer:fine)').matches){document.querySelectorAll('.btn-p,
    <div class="osh-tot" id="osht"><span>סה״כ</span><b></b></div>
    <div class="bit" id="bit">
     <b class="pay-t">איך תשלמו?</b>
-    <div class="pay-o" role="radiogroup" aria-label="אמצעי תשלום"><button type="button" role="radio" data-pay="bit" aria-checked="true"><span class="bit-logo" aria-hidden="true">₪</span>ביט</button><button type="button" role="radio" data-pay="cash" aria-checked="false"><span class="bit-logo" aria-hidden="true">💵</span>מזומן</button></div>
+    <div class="pay-o" role="radiogroup" aria-label="אמצעי תשלום"><button type="button" role="radio" data-pay="bit" aria-checked="true"><span class="bit-logo" aria-hidden="true">₪</span>ביט</button><button type="button" role="radio" data-pay="cash" aria-checked="false"><span class="bit-logo cash" aria-hidden="true"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.5" width="18" height="11" rx="2"/><circle cx="12" cy="12" r="2.6"/></svg></span>מזומן</button></div>
     <div class="pay-bit">
      <a class="btn btn-p bitgo" id="bitgo" href="#" target="_blank" rel="noopener" hidden>תשלום <span class="pamt">₪0</span> בביט <span class="arr" aria-hidden="true">←</span></a>
      <ol class="bit-s" id="bitman">
@@ -1084,6 +1084,52 @@ form.f>.bit{display:none}.osh form.f>.bit{display:block;margin-top:16px}
 .pay-o.tm button{min-height:46px;font-size:15px}
 .dl-f{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;margin-top:-4px}
 .dl-f select,.dl-f input{min-height:48px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--cream);padding:0 12px;font:inherit;font-size:16px;color-scheme:dark}
+</style>
+<div class="adp" id="adp" hidden role="dialog" aria-modal="false" aria-labelledby="adp-n">
+ <div class="adp-c">
+  <button type="button" class="adp-x" aria-label="סגירה">✕</button>
+  <div class="adp-top"><div class="adp-i" id="adp-i"></div><div><small><svg class="pi ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>נוספה להזמנה</small><b id="adp-n"></b><span id="adp-d"></span></div>
+   <div class="qty"><button type="button" data-q="-1" aria-label="הפחתה">−</button><output id="adp-q">1</output><button type="button" data-q="1" aria-label="הוספה">+</button></div></div>
+  <div class="adp-a"><button type="button" class="btn adp-more">הוספת פיצה נוספת</button><button type="button" class="btn btn-p adp-go">להשלמת ההזמנה · <span id="adp-t">₪0</span></button></div>
+ </div>
+</div>
+<script>
+(()=>{const P=document.getElementById('adp'),I=document.getElementById('adp-i'),N=document.getElementById('adp-n'),D=document.getElementById('adp-d'),Q=document.getElementById('adp-q'),T=document.getElementById('adp-t');let cur=null,tm;
+const idx=()=>{const c=window.avielCart();return c.findIndex(x=>x.n===cur.n&&x.d===cur.d)};
+function sync(){if(!cur)return;const c=window.avielCart(),i=idx();if(i<0){close();return}const it=c[i];Q.value=Q.textContent=it.q;D.textContent='₪'+it.p*it.q;T.textContent='₪'+(window.avielTotal?window.avielTotal():0)}
+function close(){P.classList.remove('on');clearTimeout(tm);tm=setTimeout(()=>{P.hidden=true},260);cur=null}
+document.addEventListener('itemadded',e=>{if(document.documentElement.classList.contains('osh-on'))return;cur=e.detail;N.textContent=cur.n;
+ const m=(window.MENU||[]).find(x=>x.he===cur.n);I.innerHTML=m?'<img src="img/p/'+m.img+'-s.webp" alt="" width="64" height="64">':'<svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1.3"/><circle cx="14.5" cy="9" r="1.3"/><circle cx="13" cy="14.5" r="1.3"/></svg>';
+ sync();clearTimeout(tm);P.hidden=false;requestAnimationFrame(()=>P.classList.add('on'))});
+document.addEventListener('cartchange',sync);
+P.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const i=idx();if(i>=0)window.avielQty(i,+b.dataset.q)});
+P.querySelector('.adp-x').onclick=close;P.querySelector('.adp-more').onclick=close;
+P.querySelector('.adp-go').onclick=()=>{close();window.avielOrder&&window.avielOrder()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)close()});
+})();
+</script>
+<style id="adp-css">
+.pi{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;color:var(--gold2)}
+.bit-logo.cash{background:transparent;border:1px solid var(--gold)}.bit-logo.cash .pi{width:20px;height:20px}
+.ups{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:12px 14px;border-radius:14px;border:1px dashed rgba(201,164,106,.4);text-align:start;background:none}
+.ups span{color:var(--muted);font-size:15px}
+.ups button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold2);font:inherit;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.adp{position:fixed;inset:auto 0 0 0;z-index:90;display:flex;justify-content:center;padding:0 12px calc(12px + env(safe-area-inset-bottom));pointer-events:none}
+.adp-c{position:relative;pointer-events:auto;width:min(520px,100%);padding:18px 18px 16px;border-radius:22px;background:linear-gradient(180deg,#15241c,#0d1712);border:1px solid rgba(201,164,106,.35);box-shadow:0 24px 60px rgba(0,0,0,.6);transform:translateY(120%);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.adp.on .adp-c{transform:none}
+.adp-x{position:absolute;top:10px;left:10px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.06);color:var(--muted);cursor:pointer}
+.adp-top{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:12px;padding-left:28px}
+.adp-i{width:64px;height:64px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:rgba(201,164,106,.1);border:1px solid rgba(201,164,106,.3)}
+.adp-i img{width:100%;height:100%;object-fit:cover}.adp-i .pi{width:34px;height:34px}
+.adp-top small{display:flex;align-items:center;gap:5px;color:var(--gold2);font-size:13px;font-weight:600}.adp-top small .pi{width:16px;height:16px;stroke-width:2.2}
+.adp-top b{display:block;font-size:18px;color:var(--cream);line-height:1.25}.adp-top span{color:var(--muted);font-size:14px}
+.adp .qty{display:flex;align-items:center;gap:6px}
+.adp .qty button{width:36px;height:36px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:var(--gold2);font-size:18px;cursor:pointer}
+.adp .qty output{min-width:18px;text-align:center;font-weight:700;color:var(--cream)}
+.adp-a{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;margin-top:14px}
+.adp-a .btn{min-height:50px;justify-content:center;font-size:15px;padding:0 12px;width:100%}
+.adp-more{background:transparent;border:1px solid var(--line);color:var(--cream)}
+@media(max-width:400px){.adp-a{grid-template-columns:1fr}.adp-top{grid-template-columns:56px 1fr auto}.adp-i{width:56px;height:56px}}
 </style>
 </body>
 </html>
