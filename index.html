@@ -813,14 +813,14 @@ frm.addEventListener('submit',e=>{e.preventDefault();document.getElementById('wa
 const NS='http://www.w3.org/2000/svg';
 const BASES=[{k:'tom',n:'רוטב עגבניות'},{k:'cream',n:'רוטב שמנת'}];
 const BIMG={tom:'img/b/base-tom.webp',cream:'img/b/base-cream.webp'};
-const SPR={tomato:['img/b/tomato-0.webp','img/b/tomato-1.webp','img/b/tomato-2.webp'],onion:['img/b/onion-0.webp','img/b/onion-1.webp','img/b/onion-2.webp','img/b/onion-3.webp','img/b/onion-4.webp'],garlic:['img/b/garlic-0.webp','img/b/garlic-1.webp','img/b/garlic-2.webp','img/b/garlic-3.webp'],mush:['img/b/mush-0.webp','img/b/mush-1.webp','img/b/mush-2.webp','img/b/mush-3.webp','img/b/mush-4.webp','img/b/mush-5.webp'],sweet:['img/b/sweet-0.webp','img/b/sweet-1.webp','img/b/sweet-2.webp','img/b/sweet-3.webp']};
+const SPR={tomato:['img/b/tomato-0.webp','img/b/tomato-1.webp','img/b/tomato-2.webp'],onion:['img/b/onion-0.webp','img/b/onion-1.webp','img/b/onion-2.webp','img/b/onion-3.webp'],garlic:['img/b/garlic-0.webp','img/b/garlic-1.webp','img/b/garlic-2.webp','img/b/garlic-3.webp'],mush:['img/b/mush-0.webp','img/b/mush-1.webp','img/b/mush-2.webp','img/b/mush-3.webp','img/b/mush-4.webp','img/b/mush-5.webp'],sweet:['img/b/sweet-0.webp','img/b/sweet-1.webp','img/b/sweet-2.webp','img/b/sweet-3.webp']};
 let PF=null;const pts=(n,r0,r1,off=0)=>{const N=PF?n*2:n,q=Array.from({length:N},(_,i)=>{const a=i*2.39996+off,r=r0+(r1-r0)*Math.sqrt((i+.5)/N);return [200+Math.cos(a)*r,200+Math.sin(a)*r,(i*47+off*90)%360]});return PF?q.filter(([x])=>PF==='A'?x>208:x<192):q};
 const G=(x,y,k,r,inner)=>'<g class="tp"><g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+Math.round(r)+') scale('+k+')">'+inner+'</g></g>';
 const SP=(k,s)=>(p,i)=>{const src=SPR[k][i%SPR[k].length],z=s*(.88+((i*37)%25)/100);return G(p[0],p[1],1,p[2]+i*61,'<image href="'+src+'" x="'+(-z/2)+'" y="'+(-z/2)+'" width="'+z+'" height="'+z+'"/>')};
 const T=[
  {k:'moz',n:'מוצרלה',draw:()=>[]},
  {k:'tomato',n:'עגבניות שרי',draw:()=>pts(9,34,118,2.1).map(SP('tomato',54))},
- {k:'onion',n:'בצל סגול',draw:()=>pts(10,30,122,.7).map(SP('onion',58))},
+ {k:'onion',n:'בצל סגול',draw:()=>pts(11,30,122,.7).map(SP('onion',50))},
  {k:'garlic',n:'שום קונפי',draw:()=>pts(9,30,120,2.8).map(SP('garlic',36))},
  {k:'mush',n:'פטריות',draw:()=>pts(9,34,118,1.7).map(SP('mush',72))},
  {k:'sweet',n:'בטטה צלויה',draw:()=>pts(12,26,122,.4).map(SP('sweet',58))},
