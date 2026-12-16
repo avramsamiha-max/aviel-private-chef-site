@@ -495,6 +495,13 @@ nav.top a[aria-current]{color:var(--gold2)}
  .toast{top:calc(var(--hh,64px) + 10px)!important;bottom:auto!important;transform:translate(-50%,-12px)!important}.toast.on{transform:translate(-50%,0)!important}}
 .toast{top:calc(var(--hh,64px) + 14px);bottom:auto;transform:translate(-50%,-14px)}.toast.on{transform:translate(-50%,0)}
 </style>
+<script>
+/* ===== יום פיצה: כאן קובעים מתי ההזמנות פתוחות =====
+   כל שורה = יום פיצה: תאריך (שנה-חודש-יום), משעה, עד שעה.
+   בכל יום אחר ההזמנות סגורות באתר. */
+window.AVIEL_DAYS=window.AVIEL_DAYS||[
+];
+</script>
 </head>
 <body>
 <a class="skip" href="#main">דלגו לתוכן</a>
@@ -838,7 +845,7 @@ function render(anim){
  h+='<clipPath id="bcl"><circle cx="200" cy="200" r="'+(base==='cream'?191:198)+'"/></clipPath><image href="'+BIMG[base]+'" x="0" y="0" width="400" height="400" clip-path="url(#bcl)"/>';
  const order=['sweet','mush','onion','tomato','garlic'];
  h+='<g filter="url(#tsh)">';
- order.forEach(k=>{if(sel.includes(k)){const t=T.find(x=>x.k===k);PF=!side[k]||side[k]==='all'?null:side[k];let g=t.draw().join('');PF=null;if(anim!==k)g=g.replace(/class="tp"/g,'class="tp" style="animation:none"');h+='<g>'+g+'</g>'}});
+ sel.forEach(k=>{{const t=T.find(x=>x.k===k);PF=!side[k]||side[k]==='all'?null:side[k];let g=t.draw().join('');PF=null;if(anim!==k)g=g.replace(/class="tp"/g,'class="tp" style="animation:none"');h+='<g>'+g+'</g>'}});
  h+='</g>';
  if(!B&&sel.some(k=>side[k]&&side[k]!=='all'))h+='<path d="M200 30V370" stroke="#fff8ea" stroke-width="2" stroke-dasharray="6 7" opacity=".7"/><g font-family="Rubik" font-weight="700" font-size="15" fill="#fff8ea" text-anchor="middle" style="paint-order:stroke" stroke="rgba(0,0,0,.45)" stroke-width="3"><text x="300" y="24">חצי א׳</text><text x="100" y="24">חצי ב׳</text></g>';
  h+='</svg>';pzv.innerHTML=h;
@@ -850,7 +857,7 @@ BASES.forEach(b=>{const x=document.createElement('button');x.type='button';x.tex
 const PL=[['all','כולה',TP],['A','חצי א׳',HP],['B','חצי ב׳',HP]];
 T.filter(t=>t.k!=='moz').forEach(t=>{const x=document.createElement('div');x.className='bin';x.dataset.k=t.k;x.setAttribute('role','group');x.setAttribute('aria-label',t.n);
  x.innerHTML='<span class="bimg"><img src="'+SPR[t.k][0]+'" alt="" width="44" height="44"></span><span class="bn">'+t.n+'</span><span class="seg">'+PL.map(([m,l,pr])=>'<button type="button" data-m="'+m+'" aria-pressed="false" aria-label="'+t.n+' '+(m==='all'?'על כל הפיצה':'על '+l)+'">'+l+'<small>₪'+pr+'</small></button>').join('')+'</span>';
- x.querySelectorAll('.seg button').forEach(bt=>bt.onclick=()=>{if(busy)return;if(box.classList.contains('ready'))next();if(!opened)openBox();const m=bt.dataset.m,on=side[t.k]!==m;if(on){if(!sel.includes(t.k))sel=[...sel,t.k];side[t.k]=m}else{sel=sel.filter(k=>k!==t.k);delete side[t.k]}syncBins();render(on?t.k:null)});
+ x.querySelectorAll('.seg button').forEach(bt=>bt.onclick=()=>{if(busy)return;if(box.classList.contains('ready'))next();if(!opened)openBox();const m=bt.dataset.m,on=side[t.k]!==m;if(on){sel=[...sel.filter(k=>k!==t.k),t.k];side[t.k]=m}else{sel=sel.filter(k=>k!==t.k);delete side[t.k]}syncBins();render(on?t.k:null)});
  bins.appendChild(x)});
 function syncBins(){bins.querySelectorAll('.bin').forEach(x=>{const v=side[x.dataset.k]||'';x.dataset.side=v;x.classList.toggle('on',!!v);x.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===v)))})}
 function openBox(){opened=true;box.classList.add('open');bOpen.hidden=true;bBake.hidden=false;bClr.hidden=false;render()}
@@ -951,6 +958,20 @@ if(!RM&&matchMedia('(pointer:fine)').matches){document.querySelectorAll('.btn-p,
 })();
 </script>
 
+<script>
+(()=>{const DN=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'],m=t=>{const[a,b]=t.split(':');return +a*60+ +b},f=x=>String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0');
+ const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ window.avielHours=()=>{const now=new Date(),n=now.getHours()*60+now.getMinutes(),D=(window.AVIEL_DAYS||[]).filter(x=>x&&x.d&&x.from&&x.to).sort((a,b)=>(a.d+a.from).localeCompare(b.d+b.from));
+  if(!D.length){const sl=[];for(let t=Math.ceil((n+20)/15)*15;t<=23*60+45;t+=15)sl.push(f(t));return {ok:true,openNow:true,slots:sl,to:'',from:'',next:'',msg:'',free:true}}
+  const td=D.filter(x=>x.d===key(now)),slots=[];let openNow=false,to='',from='';
+  td.forEach(x=>{const a=m(x.from),b=m(x.to);if(n>=a&&n<b)openNow=true;if(n<b){to=x.to;if(!from)from=x.from}let t=Math.max(a,Math.ceil((n+20)/15)*15);for(;t<=b-15;t+=15)slots.push(f(t))});
+  const nx=D.find(x=>x.d>key(now)||(x.d===key(now)&&m(x.from)>n));
+  let nmsg='';if(nx){const d=new Date(nx.d+'T12:00');const diff=Math.round((new Date(nx.d+'T12:00')-new Date(key(now)+'T12:00'))/864e5);nmsg=(diff===0?'היום':diff===1?'מחר':'ביום '+DN[d.getDay()]+' '+d.getDate()+'.'+(d.getMonth()+1))+' בשעה '+nx.from}
+  const ok=openNow||slots.length>0;
+  const msg=ok?'':(nx?'יום הפיצה הבא: '+nmsg+'. אפשר להכין את ההזמנה כבר עכשיו ולשלוח כשההזמנות נפתחות.':'ההזמנות פתוחות רק ביום הפיצה. אפשר לשאול אותי ב־WhatsApp מתי יום הפיצה הבא.');
+  return {ok,openNow,slots,to,from,next:nmsg,msg}};
+})();
+</script>
 <div class="osh" id="osh" role="dialog" aria-modal="true" aria-labelledby="osh-t" hidden>
  <div class="osh-bg" data-close></div>
  <div class="osh-p">
@@ -962,9 +983,10 @@ if(!RM&&matchMedia('(pointer:fine)').matches){document.querySelectorAll('.btn-p,
    <div class="dlv" id="dlv">
     <b class="pay-t">פרטי קבלת ההזמנה</b>
     <div class="pay-o" role="radiogroup" aria-label="איך מקבלים"><button type="button" role="radio" data-mode="pick" aria-checked="true"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>איסוף עצמי</button><button type="button" role="radio" data-mode="del" aria-checked="false"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="17" r="2.6"/><circle cx="18" cy="17" r="2.6"/><path d="M8.6 17h6.8M15 7h2l2.4 7.4M5 12h6l2 5M13 7l-1.5 5"/></svg>משלוח</button></div>
-    <span class="dl-l">מתי?</span>
-    <div class="pay-o tm" role="radiogroup" aria-label="מתי"><button type="button" role="radio" data-tm="now" aria-checked="true">הכי מהר שאפשר</button><button type="button" role="radio" data-tm="later" aria-checked="false">הזמנה עתידית</button></div>
-    <div class="dl-f" id="dlf" hidden><select id="dlday" aria-label="בחרו יום"></select><input id="dltime" type="time" aria-label="שעה" value="19:00"></div>
+    <p class="dl-n">משלוחים באזור נתניה.</p>
+    <span class="dl-l">מתי? <small id="dlh"></small></span>
+    <div class="pay-o tm" role="radiogroup" aria-label="מתי"><button type="button" role="radio" data-tm="now" aria-checked="true">הכי מהר שאפשר</button><button type="button" role="radio" data-tm="later" aria-checked="false">בשעה מסוימת היום</button></div>
+    <div class="dl-f" id="dlf" hidden><select id="dlslot" aria-label="בחרו שעה להיום"></select></div>
    </div>
    <div class="osh-tot" id="osht"><span>סה״כ <button type="button" class="osh-ed" id="oshed">עריכת ההזמנה</button></span><b></b></div>
    <div class="osh-nx" id="oshnx"><button type="button" class="btn btn-p" id="oshgo">להמשך: פרטים ותשלום · <span class="pamt">₪0</span> <span class="arr" aria-hidden="true">←</span></button></div>
@@ -981,6 +1003,7 @@ if(!RM&&matchMedia('(pointer:fine)').matches){document.querySelectorAll('.btn-p,
     </div>
     <div class="pay-cash" hidden><p>משלמים <b class="pamt">₪0</b> במזומן כשמקבלים את הפיצות. כתבו שם ולחצו למטה כדי לשלוח את ההזמנה.</p></div>
    </div>
+   <div class="oclosed" id="oclosed" hidden></div>
    <div id="oshf"></div>
    <div class="odone" id="oshdone" hidden></div>
   </div>
@@ -1001,20 +1024,25 @@ let step=1;const S2=document.getElementById('oshst'),TI=document.getElementById(
 function go(n,push){const c=(window.avielCart&&window.avielCart())||[];if(n===2&&!c.length)n=1;step=n;sh.classList.toggle('s2',n===2);TI.textContent=n===2?'פרטים ותשלום':'ההזמנה שלכם';S2.textContent='שלב '+n+' מתוך 2';BK.hidden=n!==2;BB.scrollTop=0;
  window.avielPaid=open&&n===2&&!!c.length;document.dispatchEvent(new Event('paychange'));if(push&&n===2)history.pushState({osh:2},'');if(n===2)setTimeout(()=>{const nm=frm.querySelector('input[name=name]');if(!nm.value&&matchMedia('(min-width:700px)').matches)nm.focus({preventScroll:true})},320)}
 window.avielStep=go;
-function show(st){if(open){go(st===2?2:1,st===2);return}open=true;last=document.activeElement;draw();F.appendChild(frm);frm.insertBefore(document.getElementById('bit'),document.getElementById('ctot2'));frm.querySelector('.fg').insertBefore(DLV,frm.querySelector('.f-loc'));syncWhen();syncMode();sh.hidden=false;document.documentElement.classList.add('osh-on');
+function show(st){if(open){go(st===2?2:1,st===2);return}open=true;last=document.activeElement;draw();F.appendChild(frm);frm.insertBefore(document.getElementById('bit'),document.getElementById('ctot2'));frm.querySelector('.fg').insertBefore(DLV,frm.querySelector('.f-loc'));syncHours();syncMode();sh.hidden=false;document.documentElement.classList.add('osh-on');
  requestAnimationFrame(()=>sh.classList.add('on'));history.pushState({osh:1},'');go(st===2?2:1,st===2);setTimeout(()=>sh.querySelector('.osh-x').focus({preventScroll:true}),60)}
 function hide(fromPop){if(!open)return;open=false;setTimeout(()=>{sh.classList.remove('done');document.getElementById('oshdone').hidden=true;TI.textContent='ההזמנה שלכם'},300);window.avielPaid=false;document.dispatchEvent(new Event('paychange'));sh.classList.remove('on');document.documentElement.classList.remove('osh-on');
  setTimeout(()=>{sh.hidden=true;F.parentNode.insertBefore(document.getElementById('bit'),F);document.getElementById('osht').parentNode.insertBefore(DLV,document.getElementById('osht'));home.parentNode.insertBefore(frm,home.nextSibling)},280);if(!fromPop&&history.state&&history.state.osh)history.go(-history.state.osh);last&&last.focus&&last.focus({preventScroll:true})}
 window.avielOrder=show;window.avielSheet={draw:()=>draw(),title:t=>{TI.textContent=t;S2.textContent='';BK.hidden=true},frm:frm,mode:m=>{const b=sh.querySelector('[data-mode='+m+']');b&&b.click()}};
 window.avielMode='pick';let tm='now';
-const DN=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'],dd=document.getElementById('dlday');
-for(let k=0;k<8;k++){const d=new Date();d.setDate(d.getDate()+k);const o=document.createElement('option');o.value=(k===0?'היום':k===1?'מחר':'יום '+DN[d.getDay()])+' '+d.getDate()+'.'+(d.getMonth()+1);o.textContent=o.value;dd.appendChild(o)}
+const dd=document.getElementById('dlslot'),TMB=sh.querySelectorAll('[data-tm]');
+function syncHours(){const H=window.avielHours();sh.classList.toggle('closed',!H.ok);document.getElementById('dlh').textContent=H.ok&&H.to?'(היום עד '+H.to+')':'';
+ const nb=sh.querySelector('[data-tm=now]');nb.disabled=!H.openNow;if(!H.openNow&&tm==='now'){tm='later'}
+ const prev=dd.value;dd.innerHTML='';H.slots.forEach(t=>{const o=document.createElement('option');o.value=o.textContent=t;dd.appendChild(o)});if(H.slots.includes(prev))dd.value=prev;
+ TMB.forEach(x=>x.setAttribute('aria-checked',String(x.dataset.tm===tm)));document.getElementById('dlf').hidden=tm!=='later';
+ const w=document.getElementById('wa');w.setAttribute('aria-disabled',String(!H.ok));const C=document.getElementById('oclosed');C.hidden=H.ok;C.innerHTML=H.ok?'':'<b>ההזמנות סגורות כרגע</b><p>'+H.msg+'</p>';syncWhen()}
+setInterval(()=>{if(open)syncHours()},60000);
 const W=frm.querySelector('input[name=when]'),LOC=frm.querySelector('input[name=loc]'),LL=frm.querySelector('.f-loc');
-function syncWhen(){if(!open)return;W.value=tm==='now'?'הכי מהר שאפשר':dd.value+' בשעה '+document.getElementById('dltime').value;W.dispatchEvent(new Event('input',{bubbles:true}))}
-function syncMode(){LL.firstChild.textContent=window.avielMode==='del'?'כתובת למשלוח':'עיר / אזור';LOC.placeholder=window.avielMode==='del'?'רחוב, מספר, עיר':'עיר';sh.classList.toggle('del',window.avielMode==='del');document.dispatchEvent(new Event('paychange'))}
+function syncWhen(){if(!open)return;W.value=tm==='now'?'הכי מהר שאפשר':'היום בשעה '+dd.value;W.dispatchEvent(new Event('input',{bubbles:true}))}
+function syncMode(){LL.firstChild.textContent=window.avielMode==='del'?'כתובת למשלוח (נתניה)':'עיר / אזור';LOC.placeholder=window.avielMode==='del'?'רחוב ומספר בית, נתניה':'עיר';sh.classList.toggle('del',window.avielMode==='del');document.dispatchEvent(new Event('paychange'))}
 sh.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{window.avielMode=b.dataset.mode;sh.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-checked',String(x===b)));syncMode()});
-sh.querySelectorAll('[data-tm]').forEach(b=>b.onclick=()=>{tm=b.dataset.tm;sh.querySelectorAll('[data-tm]').forEach(x=>x.setAttribute('aria-checked',String(x===b)));document.getElementById('dlf').hidden=tm!=='later';syncWhen()});
-dd.onchange=syncWhen;document.getElementById('dltime').oninput=syncWhen;
+sh.querySelectorAll('[data-tm]').forEach(b=>b.onclick=()=>{tm=b.dataset.tm;sh.querySelectorAll('[data-tm]').forEach(x=>x.setAttribute('aria-checked',String(x===b)));syncHours()});
+dd.onchange=syncWhen;
 const BIT_LINK='https://www.bitpay.co.il/app/me/C8C65F88-F9D9-421C-AAF2-8542439D9530';window.avielPay='bit';
 const bg=document.getElementById('bitgo');if(BIT_LINK){bg.href=BIT_LINK;bg.hidden=false;document.getElementById('bitman').hidden=true}
 bg.addEventListener('click',()=>{try{navigator.clipboard.writeText(String(window.avielTotal?window.avielTotal():0)).catch(()=>{})}catch(_){}});
@@ -1027,7 +1055,7 @@ addEventListener('popstate',e=>{if(!open)return;if(e.state&&e.state.osh===1)go(1
 document.getElementById('oshgo').onclick=()=>go(2,true);BK.onclick=()=>history.back();document.getElementById('oshed').onclick=()=>history.back();
 addEventListener('keydown',e=>{if(open&&e.key==='Escape')hide()});
 document.addEventListener('cartchange',()=>{if(open)draw()});
-sh.addEventListener('click',e=>{const w=e.target.closest('#wa');if(!w)return;const req=[frm.querySelector('input[name=name]'),frm.querySelector('input[name=phone]')];if(window.avielMode==='del')req.push(LOC);
+sh.addEventListener('click',e=>{const w=e.target.closest('#wa');if(!w)return;if(sh.classList.contains('closed')){e.preventDefault();document.getElementById('oclosed').scrollIntoView({block:'center',behavior:'smooth'});return}const req=[frm.querySelector('input[name=name]'),frm.querySelector('input[name=phone]')];if(window.avielMode==='del')req.push(LOC);
  const bad=req.filter(x=>x.value.trim().length<2);req.forEach(x=>x.closest('label').classList.toggle('need',bad.includes(x)));
  if(bad.length){e.preventDefault();bad[0].focus();bad[0].scrollIntoView({block:'center',behavior:'smooth'});return}
  const href=w.href;setTimeout(()=>window.avielDone&&window.avielDone(href),350)});
@@ -1231,6 +1259,25 @@ window.avielDone=href=>{const c=cart();if(!c.length)return;const v=f=>{const i=F
 .od-sum .oc-t{margin:10px 0 4px}.od-sum p{color:var(--muted);font-size:14px}
 .od-re{display:inline-block;margin:16px 0 12px;color:var(--gold2);text-decoration:underline;text-underline-offset:3px;font-size:14.5px}
 .od-x{width:100%;min-height:54px}
+</style>
+<script>
+(()=>{const B=document.createElement('div');B.className='dbar';B.id='dbar';B.setAttribute('role','status');const hw=document.querySelector('#top .wrap>div');hw.insertBefore(B,hw.firstChild);
+function up(){const H=window.avielHours();B.hidden=!!H.free;if(H.free)return;B.className='dbar '+(H.openNow?'is-open':H.ok?'is-soon':'is-closed');
+ B.innerHTML=H.openNow?'<i></i>יום פיצה היום · ההזמנות פתוחות עד '+H.to:H.ok?'<i></i>יום פיצה היום · ההזמנות נפתחות ב־'+H.from+' · אפשר להזמין מראש להיום':'<i></i>ההזמנות סגורות כרגע'+(H.next?' · יום הפיצה הבא: '+H.next:'')}
+up();setInterval(up,60000)})();
+</script>
+<style id="dbar-css">
+.dbar{display:inline-flex;align-items:center;gap:9px;margin:0 0 18px;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:600;line-height:1.4;background:rgba(0,0,0,.28);border:1px solid var(--line);color:var(--cream)}
+.dbar i{width:8px;height:8px;border-radius:50%;flex:none;background:#8a8a7a}
+.dbar.is-open i{background:#6fcf7f;box-shadow:0 0 0 4px rgba(111,207,127,.18)}.dbar.is-soon i{background:var(--gold2)}.dbar.is-closed{color:var(--muted)}
+.oclosed{margin-top:12px;padding:14px 16px;border-radius:14px;border:1px solid rgba(224,112,95,.45);background:rgba(224,112,95,.08);text-align:center}
+.oclosed b{display:block;color:#f0b0a0;font-size:16px}.oclosed p{color:var(--muted);font-size:14px;margin-top:4px;line-height:1.5}
+.osh.closed form.f #wa{font-size:0;background:#1d2620;color:var(--muted);border:1px solid var(--line);box-shadow:0 -10px 24px 6px #0a1b13;cursor:not-allowed}.osh.closed #wa .arr{display:none}.osh.closed #wa::after{content:'ההזמנות סגורות כרגע';font-size:17px}
+.osh.closed .pay-o.tm,.osh.closed #dlf,.osh.closed .dl-l{display:none!important}
+.pay-o.tm button:disabled{opacity:.4;cursor:not-allowed}
+.dl-l small{color:var(--gold2);font-size:13px}
+.dl-n{display:none;color:var(--gold2);font-size:13.5px;margin:-4px 0 10px}.osh.del .dl-n{display:block}
+.dl-f{grid-template-columns:1fr}
 </style>
 </body>
 </html>
